@@ -7,7 +7,7 @@ import { ArrowRight, Bone, CalendarDays, CheckCircle2, Clock3, HeartPulse, MapPi
 import { Button } from "@/components/ui/button";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { clinics } from "@/lib/clinics";
-import { readUtm, type EventType } from "@/lib/tracking";
+import { isCountedHost, readUtm, type EventType } from "@/lib/tracking";
 import { recordEvent } from "@/lib/tracking.functions";
 import kneeAsset from "@/assets/orthopaedic-knee.webp.asset.json";
 import logoAsset from "@/assets/dr-khaqan-logo-complete.webp.asset.json";
@@ -34,6 +34,7 @@ export const Route = createFileRoute("/")({
 function useCountEvent() {
   const record = useServerFn(recordEvent);
   return (event_type: EventType) => {
+    if (!isCountedHost(window.location.hostname)) return;
     void record({ data: { event_type, ...readUtm(window.location.search) } }).catch(() => undefined);
   };
 }

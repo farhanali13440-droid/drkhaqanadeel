@@ -58,6 +58,9 @@
   ::selection { background: var(--secondary); color: var(--primary); }
 }
 .page-container { width: min(1140px, calc(100% - 64px)); margin-inline: auto; }
+.announcement-banner { background: var(--navy); color: var(--primary-foreground); text-align: center; padding-block: 12px; font-size: 14px; font-weight: 700; line-height: 1.65; }
+.community-free { display: flex; align-items: center; gap: 8px; color: var(--whatsapp); background: var(--soft-green); border: 1px solid var(--whatsapp); padding: 10px 13px; border-radius: 6px; font-size: 14px; font-weight: 800; line-height: 1.5; }
+.community-free svg { width: 19px; height: 19px; flex-shrink: 0; }
 .topbar { position: sticky; top: 0; z-index: 30; background: var(--background); border-bottom: 2px solid var(--brand-cyan); box-shadow: var(--shadow-header); }
 .topbar-inner { height: 84px; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
 .brand { display: flex; gap: 10px; align-items: center; text-decoration: none; }
@@ -142,6 +145,8 @@ h2 { font-size: 27px; line-height: 1.3; font-weight: 800; }
 }
 @media (max-width: 640px) {
   .page-container { width: calc(100% - 36px); }
+  .announcement-banner { font-size: 12px; padding-block: 10px; }
+  .community-free { font-size: 12px; width: 100%; }
   .topbar-inner { height: 72px; gap: 10px; }
   .brand-name { font-size: 13px; }
   .brand-subtitle { font-size: 9px; }

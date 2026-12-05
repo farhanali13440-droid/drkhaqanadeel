@@ -3,3 +3,4 @@
 - [x] Verify WhatsApp destinations, clinic facts, FAQ and mobile layout.
 - [x] Add the supplied logo, match its branding and remove the appointment button.
 - [x] Verify the updated logo and layout on desktop and mobile.
+- [x] Add the Gujrat announcement banner and highlight the free WhatsApp community; verify both screen sizes.

@@ -1,10 +1,14 @@
 export const WHATSAPP_COMMUNITY_LINK = "https://chat.whatsapp.com/GvFgmZBoS0E9OvmuqqROZU";
 
 import { createFileRoute } from "@tanstack/react-router";
+import { useServerFn } from "@tanstack/react-start";
+import { useEffect, useRef } from "react";
 import { ArrowRight, Bone, CalendarDays, CheckCircle2, Clock3, HeartPulse, MapPin, MessageCircle, ShieldCheck, Users } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { clinics } from "@/lib/clinics";
+import { readUtm, type EventType } from "@/lib/tracking";
+import { recordEvent } from "@/lib/tracking.functions";
 import kneeAsset from "@/assets/orthopaedic-knee.webp.asset.json";
 import logoAsset from "@/assets/dr-khaqan-logo-complete.webp.asset.json";
 import symbolAsset from "@/assets/dr-khaqan-symbol-complete.webp.asset.json";
@@ -26,8 +30,17 @@ export const Route = createFileRoute("/")({
   }),
 });
 
+// Counts one anonymous event; a failed count never blocks the page or the WhatsApp link.
+function useCountEvent() {
+  const record = useServerFn(recordEvent);
+  return (event_type: EventType) => {
+    void record({ data: { event_type, ...readUtm(window.location.search) } }).catch(() => undefined);
+  };
+}
+
 export function JoinButton({ small = false, className = "" }: { small?: boolean; className?: string }) {
-  return <Button asChild variant="whatsapp" size="touch" className={className}><a href={WHATSAPP_COMMUNITY_LINK} target="_blank" rel="noopener noreferrer"><MessageCircle aria-hidden="true" />{small ? "Join Karein" : "WhatsApp Community Join Karein"}{!small && <ArrowRight aria-hidden="true" />}</a></Button>;
+  const countEvent = useCountEvent();
+  return <Button asChild variant="whatsapp" size="touch" className={className}><a href={WHATSAPP_COMMUNITY_LINK} target="_blank" rel="noopener noreferrer" onClick={() => countEvent("join_click")}><MessageCircle aria-hidden="true" />{small ? "Join Karein" : "WhatsApp Community Join Karein"}{!small && <ArrowRight aria-hidden="true" />}</a></Button>;
 }
 
 const benefits = [
@@ -44,6 +57,14 @@ const faqs = [
 ];
 
 function Index() {
+  const countEvent = useCountEvent();
+  const counted = useRef(false);
+  useEffect(() => {
+    if (counted.current) return;
+    counted.current = true;
+    countEvent("page_view");
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
   return <>
     <div className="announcement-banner"><div className="page-container">Gujrat aur us ke aas paas ke shehron ke rehne walon ke liye khushkhabri!</div></div>
     <header className="topbar"><div className="page-container topbar-inner">

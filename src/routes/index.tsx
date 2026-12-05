@@ -1,23 +1,82 @@
-import { createFileRoute } from "@tanstack/react-router";
+export const WHATSAPP_COMMUNITY_LINK = "https://chat.whatsapp.com/REPLACE_WITH_COMMUNITY_LINK";
 
-// The home route ships no og:image, so serve-time hosting can inject the
-// project's social preview (explicit og:image or latest screenshot).
+import { createFileRoute } from "@tanstack/react-router";
+import { ArrowRight, Bone, CalendarDays, CheckCircle2, Clock3, HeartPulse, MapPin, MessageCircle, ShieldCheck, Stethoscope, Users } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
+import { clinics } from "@/lib/clinics";
+import kneeAsset from "@/assets/orthopaedic-knee.webp.asset.json";
+
+export const APPOINTMENT_WHATSAPP_LINK = "https://wa.me/923334545909?text=Assalamualaikum%2C%20mujhe%20Dr%20Khaqan%20Adeel%20se%20appointment%20ki%20maloomat%20chahiye";
+
+const title = "Dr. Khaqan Adeel WhatsApp Community | Precision Orthopaedic Gujrat";
+const description = "Dr. Khaqan Adeel ki WhatsApp Community join karein. Gujrat mein haddi, joron, knee pain aur fracture care ki useful maloomat, OPD timings aur clinic updates hasil karein.";
 export const Route = createFileRoute("/")({
   component: Index,
+  head: () => ({
+    meta: [
+      { title }, { name: "description", content: description },
+      { property: "og:title", content: title }, { property: "og:description", content: description },
+      { property: "og:type", content: "website" }, { property: "og:url", content: "/" },
+      { name: "twitter:card", content: "summary_large_image" },
+    ],
+    links: [{ rel: "canonical", href: "/" }],
+  }),
 });
 
-// IMPORTANT: Replace this placeholder. See ./README.md for routing conventions.
+export function JoinButton({ small = false, className = "" }: { small?: boolean; className?: string }) {
+  return <Button asChild variant="whatsapp" size="touch" className={className}><a href={WHATSAPP_COMMUNITY_LINK} target="_blank" rel="noopener noreferrer"><MessageCircle aria-hidden="true" />{small ? "Join Karein" : "WhatsApp Community Join Karein"}{!small && <ArrowRight aria-hidden="true" />}</a></Button>;
+}
+
+const benefits = [
+  { icon: HeartPulse, title: "Haddi aur joron ki sehat ke easy tips", detail: "Rozmarra zindagi mein behtar bone & joint care." },
+  { icon: CalendarDays, title: "OPD timings aur clinic updates", detail: "Clinic ki zaroori maloomat, ek hi jagah." },
+  { icon: Bone, title: "Fracture, knee pain aur arthritis awareness", detail: "Simple alfaaz mein useful medical maloomat." },
+  { icon: ShieldCheck, title: "Appointment se pehle zaroori guidance", detail: "Apni clinic visit ke liye behtar tayyari." },
+];
+const focusAreas = ["Fracture Surgery", "Joint Replacement", "Knee & Sports Injuries", "Shoulder Pain", "Back & Neck Pain", "Paediatric Orthopaedics"];
+const faqs = [
+  { question: "Community kaise join karoon?", answer: "Upar diye gaye green button par click karein aur WhatsApp par community join kar lein." },
+  { question: "Kya main appointment bhi le sakta/sakti hoon?", answer: "Ji haan, appointment ke liye WhatsApp number 03334545909 par message karein." },
+  { question: "Emergency mein kya karoon?", answer: "Emergency ki surat mein WhatsApp reply ka intezar na karein, foran qareebi hospital/emergency se rabta karein." },
+];
+
 function Index() {
-  return (
-    <div
-      className="flex min-h-screen items-center justify-center"
-      style={{ backgroundColor: "#fcfbf8" }}
-    >
-      <img
-        data-lovable-blank-page-placeholder="REMOVE_THIS"
-        src="https://cdn.gpteng.co/blank-app-v1.svg"
-        alt="Your app will live here!"
-      />
-    </div>
-  );
+  return <>
+    <header className="topbar"><div className="page-container topbar-inner">
+      <a href="#" className="brand" aria-label="Precision Orthopaedic home"><span className="brand-symbol"><Bone aria-hidden="true" /></span><span><span className="brand-name">Precision Orthopaedic</span><span className="brand-subtitle">Dr. Khaqan Adeel · Gujrat</span></span></a>
+      <nav className="nav-links" aria-label="Page sections"><a href="#community">Community</a><a href="#doctor">Doctor</a><a href="#clinics">Clinic Timings</a></nav>
+      <JoinButton small />
+    </div></header>
+    <main>
+      <section className="hero">
+        <img className="hero-image" src={kneeAsset.url} alt="Knee joint ki medical anatomy illustration" width="1672" height="940" fetchPriority="high" />
+        <div className="page-container hero-inner"><div className="hero-copy">
+          <div className="eyebrow"><MapPin aria-hidden="true" />Precision Orthopaedic — Gujrat</div>
+          <h1>Haddi, Joron aur Fracture Care ki maloomat <span>seedha WhatsApp par</span></h1>
+          <p className="hero-description">Dr. Khaqan Adeel ki WhatsApp Community join karein aur bone, joint, knee, shoulder, back pain aur fracture care se related useful updates hasil karein.</p>
+          <div className="hero-actions"><JoinButton /><Button asChild variant="appointment" size="touch"><a href={APPOINTMENT_WHATSAPP_LINK} target="_blank" rel="noopener noreferrer"><MessageCircle aria-hidden="true" />Appointment ke liye WhatsApp karein</a></Button></div>
+          <div className="hero-trust"><span><ShieldCheck />14 Years Experience</span><span><Users />5000+ Patients Treated</span><span><CheckCircle2 />Consultant Orthopaedic Surgeon</span></div>
+        </div></div>
+      </section>
+      <section id="community" className="section"><div className="page-container">
+        <div className="section-heading"><div className="section-label">Aapki sehat, hamari tawajjo</div><h2>Community mein kya milega?</h2><p>Useful maloomat. Simple guidance. Seedha aapke WhatsApp par.</p></div>
+        <div className="benefits-grid">{benefits.map(({ icon: Icon, title: heading, detail }) => <article className="benefit" key={heading}><div className="icon-box"><Icon aria-hidden="true" /></div><h3>{heading}</h3><p>{detail}</p></article>)}</div>
+      </div></section>
+      <section id="doctor" className="doctor-band"><div className="page-container doctor-inner">
+        <div className="doctor-mark"><Stethoscope aria-hidden="true" /></div>
+        <div className="doctor-info"><div className="section-label">Meet your doctor</div><h2>Dr. Khaqan Adeel</h2><p className="doctor-qualification">Consultant Orthopaedic Surgeon | MBBS, MS Orthopedic Surgery</p><p className="doctor-motto">Restoring Movement. Relieving Pain. Improving Lives.</p></div>
+        <div className="focus-chips">{focusAreas.map(area => <span key={area}>{area}</span>)}</div>
+      </div></section>
+      <section id="clinics" className="section"><div className="page-container">
+        <div className="section-heading"><div className="section-label">Bhimber Road, Gujrat</div><h2>Clinic timings aur locations</h2></div>
+        <div className="clinic-grid">{clinics.map(clinic => <article className="clinic" key={clinic.name}><div className="icon-box"><MapPin aria-hidden="true" /></div><div className="flex-1"><h3>{clinic.name}</h3><p className="clinic-address">{clinic.address}</p><div className="clinic-schedule"><p className="flex items-center gap-2"><Clock3 className="size-3.5 text-primary" aria-hidden="true" />{clinic.dayLabel}</p><strong>{clinic.start} – {clinic.end}</strong><div className="clinic-note"><span>{clinic.closed}</span>{clinic.emergency24Hours && <span className="emergency-note">Emergency on call 24/7</span>}</div></div></div></article>)}</div>
+      </div></section>
+      <section className="steps-band"><div className="page-container"><div className="section-heading mb-0"><h2>Join karna bohat asaan hai</h2></div><div className="steps">{["Button par click karein", "WhatsApp Community join karein", "Updates aur guidance hasil karein"].map((step, index) => <div className="step" key={step}><span className="step-number">0{index + 1}</span><p>{step}</p>{index < 2 && <ArrowRight className="step-arrow" aria-hidden="true" />}</div>)}</div></div></section>
+      <section className="section"><div className="page-container"><div className="faq-inner"><div className="section-heading"><div className="section-label">Aapke sawalat</div><h2>Aksar poochay janay walay sawal</h2></div><Accordion type="single" collapsible>{faqs.map((faq, i) => <AccordionItem value={`faq-${i}`} key={faq.question}><AccordionTrigger className="faq-trigger">{faq.question}</AccordionTrigger><AccordionContent className="faq-answer">{faq.answer}</AccordionContent></AccordionItem>)}</Accordion></div></div></section>
+      <section className="final-cta"><div className="page-container"><h2>Aaj hi WhatsApp Community join karein</h2><p>Haddi aur joron ki sehat ke liye, maloomat se pehla qadam uthayein.</p><JoinButton /></div></section>
+    </main>
+    <footer className="footer"><div className="page-container"><div className="footer-top"><strong>Precision Orthopaedic — Dr. Khaqan Adeel</strong><div className="footer-details"><span><MapPin aria-hidden="true" />Bhimber Road, Gujrat</span><a href={APPOINTMENT_WHATSAPP_LINK} target="_blank" rel="noopener noreferrer"><MessageCircle aria-hidden="true" />WhatsApp: 03334545909</a></div></div><p className="disclaimer">Ye page general maloomat ke liye hai. Diagnosis aur treatment ke liye proper clinical examination zaroori hai.</p></div></footer>
+    <div className="mobile-join"><JoinButton /></div>
+  </>;
 }

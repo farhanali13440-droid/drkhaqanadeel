@@ -28,3 +28,6 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+- Keep the community destination in the single exported WHATSAPP_COMMUNITY_LINK constant at the top of the home route; every community CTA uses JoinButton so destinations and new-tab behavior stay consistent.
+- Keep structured clinic schedules in src/lib/clinics.ts and render their days and times from that data so schedule tests guard the displayed facts.

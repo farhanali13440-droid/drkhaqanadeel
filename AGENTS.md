@@ -31,3 +31,4 @@ use the editor.
 
 - Keep the community destination in the single exported WHATSAPP_COMMUNITY_LINK constant at the top of the home route; every community CTA uses JoinButton so destinations and new-tab behavior stay consistent.
 - Keep structured clinic schedules in src/lib/clinics.ts and render their days and times from that data so schedule tests guard the displayed facts.
+- Use CDN asset pointers for the supplied logo and its cropped symbol, with the symbol reused as a small local favicon; this keeps branding consistent without shipping large binaries.

@@ -1,11 +1,13 @@
 export const WHATSAPP_COMMUNITY_LINK = "https://chat.whatsapp.com/REPLACE_WITH_COMMUNITY_LINK";
 
 import { createFileRoute } from "@tanstack/react-router";
-import { ArrowRight, Bone, CalendarDays, CheckCircle2, Clock3, HeartPulse, MapPin, MessageCircle, ShieldCheck, Stethoscope, Users } from "lucide-react";
+import { ArrowRight, Bone, CalendarDays, CheckCircle2, Clock3, HeartPulse, MapPin, MessageCircle, ShieldCheck, Users } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { clinics } from "@/lib/clinics";
 import kneeAsset from "@/assets/orthopaedic-knee.webp.asset.json";
+import logoAsset from "@/assets/dr-khaqan-logo-complete.webp.asset.json";
+import symbolAsset from "@/assets/dr-khaqan-symbol-complete.webp.asset.json";
 
 export const APPOINTMENT_WHATSAPP_LINK = "https://wa.me/923334545909?text=Assalamualaikum%2C%20mujhe%20Dr%20Khaqan%20Adeel%20se%20appointment%20ki%20maloomat%20chahiye";
 
@@ -44,7 +46,7 @@ const faqs = [
 function Index() {
   return <>
     <header className="topbar"><div className="page-container topbar-inner">
-      <a href="#" className="brand" aria-label="Precision Orthopaedic home"><span className="brand-symbol"><Bone aria-hidden="true" /></span><span><span className="brand-name">Precision Orthopaedic</span><span className="brand-subtitle">Dr. Khaqan Adeel · Gujrat</span></span></a>
+      <a href="#" className="brand" aria-label="Precision Orthopaedic home"><img className="brand-symbol" src={symbolAsset.url} alt="" width="64" height="64" /><span><span className="brand-name">Dr. Khaqan Adeel</span><span className="brand-subtitle">Precision Orthopaedic · Gujrat</span></span></a>
       <nav className="nav-links" aria-label="Page sections"><a href="#community">Community</a><a href="#doctor">Doctor</a><a href="#clinics">Clinic Timings</a></nav>
       <JoinButton small />
     </div></header>
@@ -55,7 +57,7 @@ function Index() {
           <div className="eyebrow"><MapPin aria-hidden="true" />Precision Orthopaedic — Gujrat</div>
           <h1>Haddi, Joron aur Fracture Care ki maloomat <span>seedha WhatsApp par</span></h1>
           <p className="hero-description">Dr. Khaqan Adeel ki WhatsApp Community join karein aur bone, joint, knee, shoulder, back pain aur fracture care se related useful updates hasil karein.</p>
-          <div className="hero-actions"><JoinButton /><Button asChild variant="appointment" size="touch"><a href={APPOINTMENT_WHATSAPP_LINK} target="_blank" rel="noopener noreferrer"><MessageCircle aria-hidden="true" />Appointment ke liye WhatsApp karein</a></Button></div>
+          <div className="hero-actions"><JoinButton /></div>
           <div className="hero-trust"><span><ShieldCheck />14 Years Experience</span><span><Users />5000+ Patients Treated</span><span><CheckCircle2 />Consultant Orthopaedic Surgeon</span></div>
         </div></div>
       </section>
@@ -64,7 +66,7 @@ function Index() {
         <div className="benefits-grid">{benefits.map(({ icon: Icon, title: heading, detail }) => <article className="benefit" key={heading}><div className="icon-box"><Icon aria-hidden="true" /></div><h3>{heading}</h3><p>{detail}</p></article>)}</div>
       </div></section>
       <section id="doctor" className="doctor-band"><div className="page-container doctor-inner">
-        <div className="doctor-mark"><Stethoscope aria-hidden="true" /></div>
+        <img className="doctor-logo" src={logoAsset.url} alt="Dr. Khaqan Adeel — Orthopaedic Surgeon logo" width="702" height="560" loading="lazy" />
         <div className="doctor-info"><div className="section-label">Meet your doctor</div><h2>Dr. Khaqan Adeel</h2><p className="doctor-qualification">Consultant Orthopaedic Surgeon | MBBS, MS Orthopedic Surgery</p><p className="doctor-motto">Restoring Movement. Relieving Pain. Improving Lives.</p></div>
         <div className="focus-chips">{focusAreas.map(area => <span key={area}>{area}</span>)}</div>
       </div></section>

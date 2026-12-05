@@ -3,8 +3,8 @@ import { clinics } from "@/lib/clinics";
 import { APPOINTMENT_WHATSAPP_LINK, WHATSAPP_COMMUNITY_LINK } from "@/routes/index";
 
 describe("WhatsApp destinations", () => {
-  it("uses the supplied editable community destination", () => {
-    expect(WHATSAPP_COMMUNITY_LINK).toBe("https://chat.whatsapp.com/REPLACE_WITH_COMMUNITY_LINK");
+  it("uses the supplied WhatsApp community invite", () => {
+    expect(WHATSAPP_COMMUNITY_LINK).toBe("https://chat.whatsapp.com/GvFgmZBoS0E9OvmuqqROZU");
   });
   it("directs appointments to the supplied number and message", () => {
     expect(APPOINTMENT_WHATSAPP_LINK).toBe("https://wa.me/923334545909?text=Assalamualaikum%2C%20mujhe%20Dr%20Khaqan%20Adeel%20se%20appointment%20ki%20maloomat%20chahiye");

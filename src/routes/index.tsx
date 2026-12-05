@@ -1,4 +1,4 @@
-export const WHATSAPP_COMMUNITY_LINK = "https://chat.whatsapp.com/REPLACE_WITH_COMMUNITY_LINK";
+export const WHATSAPP_COMMUNITY_LINK = "https://chat.whatsapp.com/GvFgmZBoS0E9OvmuqqROZU";
 
 import { createFileRoute } from "@tanstack/react-router";
 import { ArrowRight, Bone, CalendarDays, CheckCircle2, Clock3, HeartPulse, MapPin, MessageCircle, ShieldCheck, Users } from "lucide-react";

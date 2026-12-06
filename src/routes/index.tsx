@@ -29,6 +29,8 @@ export const Route = createFileRoute("/")({
       { property: "og:title", content: title }, { property: "og:description", content: description },
       { property: "og:type", content: "website" }, { property: "og:url", content: "/" },
       { name: "twitter:card", content: "summary_large_image" },
+      { property: "og:image", content: kneeAsset.url },
+      { name: "twitter:image", content: kneeAsset.url },
     ],
     links: [{ rel: "canonical", href: "/" }],
   }),
@@ -43,9 +45,9 @@ function useCountEvent() {
   };
 }
 
-export function JoinButton({ small = false, className = "" }: { small?: boolean; className?: string }) {
+export function JoinButton({ className = "" }: { className?: string }) {
   const countEvent = useCountEvent();
-  return <Button asChild variant="whatsapp" size="touch" className={className}><a href={WHATSAPP_COMMUNITY_LINK} target="_blank" rel="noopener noreferrer" onClick={() => countEvent("join_click")}><MessageCircle aria-hidden="true" />{small ? "Join Karein" : "WhatsApp Community Join Karein"}{!small && <ArrowRight aria-hidden="true" />}</a></Button>;
+  return <Button asChild variant="whatsapp" size="touch" className={className}><a href={WHATSAPP_COMMUNITY_LINK} target="_blank" rel="noopener noreferrer" onClick={() => countEvent("join_click")}><MessageCircle aria-hidden="true" />FREE Community Join Karen<ArrowRight aria-hidden="true" /></a></Button>;
 }
 
 const benefits = [
@@ -75,16 +77,15 @@ function Index() {
     <header className="topbar"><div className="page-container topbar-inner">
       <a href="#" className="brand" aria-label="Precision Orthopaedic home"><img className="brand-symbol" src={symbolAsset.url} alt="" width="64" height="64" /><span><span className="brand-name">Dr. Khaqan Adeel</span><span className="brand-subtitle">Precision Orthopaedic · Gujrat</span></span></a>
       <nav className="nav-links" aria-label="Page sections"><a href="#community">Community</a><a href="#doctor">Doctor</a><a href="#clinics">Clinic Timings</a></nav>
-      <JoinButton small />
+      <JoinButton />
     </div></header>
     <main>
       <section className="hero">
         <img className="hero-image" src={kneeAsset.url} alt="Knee joint ki medical anatomy illustration" width="1672" height="940" fetchPriority="high" />
         <div className="page-container hero-inner"><div className="hero-copy">
           <div className="eyebrow"><MapPin aria-hidden="true" />Precision Orthopaedic — Gujrat</div>
-          <h1>Haddi, Joron aur Fracture Care ki maloomat <span>seedha WhatsApp par</span></h1>
-          <p className="hero-description">Dr. Khaqan Adeel ki WhatsApp Community join karein aur bone, joint, knee, shoulder, back pain aur fracture care se related useful updates hasil karein.</p>
-          <div className="hero-actions"><div className="community-free"><CheckCircle2 aria-hidden="true" /><span>Ye WhatsApp Community bilkul FREE hai!</span></div><JoinButton /></div>
+          <h1>Haddi aur Joron ki rehnumai ke liye <span>FREE WhatsApp Community</span></h1>
+          <div className="hero-actions"><JoinButton /><ol className="hero-join-steps"><li>1. Button dabayen</li><li>2. WhatsApp open hoga</li><li>3. Join Community dabayen</li></ol><p className="hero-reassurance">Koi fees nahi. Sirf maloomat ke liye hai.</p></div>
           <div className="hero-trust"><span><ShieldCheck />14 Years Experience</span><span><Users />5000+ Patients Treated</span><span><CheckCircle2 />Consultant Orthopaedic Surgeon</span></div>
         </div></div>
       </section>

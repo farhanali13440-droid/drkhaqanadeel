@@ -7,3 +7,4 @@
 - [x] Add anonymous aggregate counting of page views and join taps (date, event type, UTM only) and publish.
 - [x] Add four relevant images to the community benefit cards and verify desktop and mobile.
 - [x] Replace only the four benefit images with the filename-matched uploads, increase image ratio to 4:3, publish and verify live.
+- [x] Simplify the hero join flow, unify all join buttons, and verify mobile sticky behavior without changing counting or other content.

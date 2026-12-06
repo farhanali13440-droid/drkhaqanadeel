@@ -3,7 +3,7 @@ export const WHATSAPP_COMMUNITY_LINK = "https://chat.whatsapp.com/GvFgmZBoS0E9Ov
 import { createFileRoute } from "@tanstack/react-router";
 import { useServerFn } from "@tanstack/react-start";
 import { useEffect, useRef } from "react";
-import { ArrowRight, CheckCircle2, Clock3, MapPin, MessageCircle, ShieldCheck, Users } from "lucide-react";
+import { ArrowRight, Bone, CalendarDays, CheckCircle2, Clock3, HeartPulse, MapPin, MessageCircle, ShieldCheck, Users } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { clinics } from "@/lib/clinics";
@@ -12,10 +12,6 @@ import { recordEvent } from "@/lib/tracking.functions";
 import kneeAsset from "@/assets/orthopaedic-knee.webp.asset.json";
 import logoAsset from "@/assets/dr-khaqan-logo-complete.webp.asset.json";
 import symbolAsset from "@/assets/dr-khaqan-symbol-complete.webp.asset.json";
-import boneJointAsset from "@/assets/bone-joint-health-tips.png.asset.json";
-import opdAsset from "@/assets/opd-timings-clinic-updates.png.asset.json";
-import fractureAsset from "@/assets/fracture-knee-arthritis.png.asset.json";
-import guidanceAsset from "@/assets/appointment-guidance.png.asset.json";
 
 export const APPOINTMENT_WHATSAPP_LINK = "https://wa.me/923334545909?text=Assalamualaikum%2C%20mujhe%20Dr%20Khaqan%20Adeel%20se%20appointment%20ki%20maloomat%20chahiye";
 
@@ -49,10 +45,10 @@ export function JoinButton({ small = false, className = "" }: { small?: boolean;
 }
 
 const benefits = [
-  { image: boneJointAsset, alt: "Haddi aur joron ki sehat ke easy tips", height: 433 },
-  { image: opdAsset, alt: "OPD timings aur clinic updates", height: 433 },
-  { image: fractureAsset, alt: "Fracture, knee pain aur arthritis awareness", height: 434 },
-  { image: guidanceAsset, alt: "Appointment se pehle zaroori guidance", height: 434 },
+  { icon: HeartPulse, title: "Haddi aur joron ki sehat ke easy tips", detail: "Rozmarra zindagi mein behtar bone & joint care." },
+  { icon: CalendarDays, title: "OPD timings aur clinic updates", detail: "Clinic ki zaroori maloomat, ek hi jagah." },
+  { icon: Bone, title: "Fracture, knee pain aur arthritis awareness", detail: "Simple alfaaz mein useful medical maloomat." },
+  { icon: ShieldCheck, title: "Appointment se pehle zaroori guidance", detail: "Apni clinic visit ke liye behtar tayyari." },
 ];
 const focusAreas = ["Fracture Surgery", "Joint Replacement", "Knee & Sports Injuries", "Shoulder Pain", "Back & Neck Pain", "Paediatric Orthopaedics"];
 const faqs = [
@@ -90,7 +86,7 @@ function Index() {
       </section>
       <section id="community" className="section"><div className="page-container">
         <div className="section-heading"><div className="section-label">Aapki sehat, hamari tawajjo</div><h2>Community mein kya milega?</h2><p>Useful maloomat. Simple guidance. Seedha aapke WhatsApp par.</p></div>
-        <div className="benefits-grid">{benefits.map(({ image, alt, height }) => <article className="benefit" key={alt}><img src={image.url} alt={alt} width="873" height={height} loading="lazy" /></article>)}</div>
+        <div className="benefits-grid">{benefits.map(({ icon: Icon, title: heading, detail }) => <article className="benefit" key={heading}><div className="icon-box"><Icon aria-hidden="true" /></div><h3>{heading}</h3><p>{detail}</p></article>)}</div>
       </div></section>
       <section id="doctor" className="doctor-band"><div className="page-container doctor-inner">
         <img className="doctor-logo" src={logoAsset.url} alt="Dr. Khaqan Adeel — Orthopaedic Surgeon logo" width="702" height="560" loading="lazy" />

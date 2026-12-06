@@ -32,4 +32,5 @@ use the editor.
 - Keep the community destination in the single exported WHATSAPP_COMMUNITY_LINK constant at the top of the home route; every community CTA uses JoinButton so destinations and new-tab behavior stay consistent.
 - Keep structured clinic schedules in src/lib/clinics.ts and render their days and times from that data so schedule tests guard the displayed facts.
 - Use CDN asset pointers for the supplied logo and its cropped symbol, with the symbol reused as a small local favicon; this keeps branding consistent without shipping large binaries.
+- Keep community benefit images in their benefit data entries as CDN asset pointers and render them at a shared aspect ratio; this preserves image-to-topic matching and stable card dimensions.
 - Count visitor events only through recordEvent (src/lib/tracking.functions.ts) and the record_event database function, which keep one running total per day, event type and UTM triple; count only on the published host (isCountedHost), and never add per-visitor rows, headers, IPs, cookies or third-party trackers, because the owner requires anonymous aggregate counts only.

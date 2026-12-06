@@ -10,7 +10,7 @@ import { clinics } from "@/lib/clinics";
 import { isCountedHost, readUtm, type EventType } from "@/lib/tracking";
 import { recordEvent } from "@/lib/tracking.functions";
 import kneeAsset from "@/assets/orthopaedic-knee.webp.asset.json";
-import logoAsset from "@/assets/dr-khaqan-logo-complete.webp.asset.json";
+import doctorPortraitAsset from "@/assets/dr-khaqan-adeel-portrait.jpeg.asset.json";
 import symbolAsset from "@/assets/dr-khaqan-symbol-complete.webp.asset.json";
 import jointCareAsset from "@/assets/supplied-card1-bone-joint-tips.jpg.asset.json";
 import clinicUpdatesAsset from "@/assets/supplied-card2-opd-timings.jpg.asset.json";
@@ -93,7 +93,7 @@ function Index() {
         <div className="benefits-grid">{benefits.map(({ image, alt, title: heading, detail }) => <article className="benefit" key={heading}><img className="benefit-image" src={image} alt={alt} width="1200" height="900" loading="lazy" /><div className="benefit-copy"><h3>{heading}</h3><p>{detail}</p></div></article>)}</div>
       </div></section>
       <section id="doctor" className="doctor-band"><div className="page-container doctor-inner">
-        <img className="doctor-logo" src={logoAsset.url} alt="Dr. Khaqan Adeel — Orthopaedic Surgeon logo" width="702" height="560" loading="lazy" />
+        <img className="doctor-portrait" src={doctorPortraitAsset.url} alt="Dr. Khaqan Adeel — Consultant Orthopaedic Surgeon" width="420" height="534" loading="lazy" />
         <div className="doctor-info"><div className="section-label">Meet your doctor</div><h2>Dr. Khaqan Adeel</h2><p className="doctor-qualification">Consultant Orthopaedic Surgeon | MBBS, MS Orthopedic Surgery</p><p className="doctor-motto">Restoring Movement. Relieving Pain. Improving Lives.</p></div>
         <div className="focus-chips">{focusAreas.map(area => <span key={area}>{area}</span>)}</div>
       </div></section>

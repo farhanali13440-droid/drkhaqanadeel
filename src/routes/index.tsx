@@ -93,9 +93,8 @@ function Index() {
         <div className="benefits-grid">{benefits.map(({ image, alt, title: heading, detail }) => <article className="benefit" key={heading}><img className="benefit-image" src={image} alt={alt} width="1200" height="900" loading="lazy" /><div className="benefit-copy"><h3>{heading}</h3><p>{detail}</p></div></article>)}</div>
       </div></section>
       <section id="doctor" className="doctor-band"><div className="page-container doctor-inner">
+        <div className="doctor-info"><div className="section-label">Meet your doctor</div><h2>Dr. Khaqan Adeel</h2><p className="doctor-qualification">Consultant Orthopaedic Surgeon | MBBS, MS Orthopedic Surgery</p><p className="doctor-motto">Restoring Movement. Relieving Pain. Improving Lives.</p><div className="focus-chips">{focusAreas.map(area => <span key={area}>{area}</span>)}</div></div>
         <img className="doctor-portrait" src={doctorPortraitAsset.url} alt="Dr. Khaqan Adeel — Consultant Orthopaedic Surgeon" width="420" height="534" loading="lazy" />
-        <div className="doctor-info"><div className="section-label">Meet your doctor</div><h2>Dr. Khaqan Adeel</h2><p className="doctor-qualification">Consultant Orthopaedic Surgeon | MBBS, MS Orthopedic Surgery</p><p className="doctor-motto">Restoring Movement. Relieving Pain. Improving Lives.</p></div>
-        <div className="focus-chips">{focusAreas.map(area => <span key={area}>{area}</span>)}</div>
       </div></section>
       <section id="clinics" className="section"><div className="page-container">
         <div className="section-heading"><div className="section-label">Bhimber Road, Gujrat</div><h2>Clinic timings aur locations</h2></div>

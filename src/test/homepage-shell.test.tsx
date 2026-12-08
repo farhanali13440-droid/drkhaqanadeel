@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { render, screen } from "@testing-library/react";
+import { fireEvent, render, screen } from "@testing-library/react";
 import { SiteFooter } from "@/components/site/site-footer";
 import { SiteHeader } from "@/components/site/site-header";
 import { MobileContactBar } from "@/components/site/mobile-contact-bar";
@@ -78,5 +78,43 @@ describe("completed homepage content", () => {
     expect(screen.getByText(/How can I book an appointment with Dr\. Khaqan Adeel\?/)).toBeInTheDocument();
     expect(screen.getAllByRole("link", { name: /book on whatsapp/i }).length).toBeGreaterThan(0);
     expect(screen.getAllByRole("link", { name: /call 03334545909/i }).length).toBeGreaterThan(0);
+  });
+});
+
+
+describe("final homepage quality checks", () => {
+  it("resolves every homepage navigation anchor to exactly one section", () => {
+    render(<HomePage />);
+    for (const anchor of ["home", "about", "services", "clinics", "faqs", "contact"]) {
+      expect(document.querySelectorAll(`#${anchor}`)).toHaveLength(1);
+      expect(document.getElementById(anchor)).not.toBeNull();
+    }
+  });
+
+  it("keeps phone, appointment WhatsApp and Community navigation destinations correct", () => {
+    render(<HomePage />);
+    expect(document.querySelectorAll('a[href="tel:+923334545909"]').length).toBeGreaterThan(0);
+    expect(document.querySelectorAll('a[href="https://wa.me/923334545909"]').length).toBeGreaterThan(0);
+    expect(screen.getByRole("link", { name: /join the whatsapp community/i })).toHaveAttribute("href", "/whatsapp-community");
+    expect(screen.getByRole("link", { name: "WhatsApp Community" })).toHaveAttribute("href", "/whatsapp-community");
+  });
+
+  it("supports opening and closing FAQ answers with the native accordion controls", () => {
+    render(<HomePage />);
+    const question = screen.getByText("Where can I consult Dr. Khaqan Adeel in Gujrat?");
+    const details = question.closest("details");
+    expect(details).not.toHaveAttribute("open");
+    fireEvent.click(question.closest("summary")!);
+    expect(details).toHaveAttribute("open");
+    fireEvent.click(question.closest("summary")!);
+    expect(details).not.toHaveAttribute("open");
+  });
+
+  it("does not render pricing, email addresses or fabricated review sections", () => {
+    render(<HomePage />);
+    const visibleText = document.body.textContent ?? "";
+    expect(visibleText).not.toMatch(/\b(?:PKR|Rs\.?|USD|AED)\b/i);
+    expect(visibleText).not.toMatch(/[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}/i);
+    expect(visibleText).not.toMatch(/(?:testimonials?|patient reviews?)/i);
   });
 });

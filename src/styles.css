@@ -218,6 +218,7 @@ h2 { font-size: 27px; line-height: 1.3; font-weight: 800; }
   .benefits-grid { grid-template-columns: minmax(0, 1fr); }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { animation: none !important; transition: none !important; }
+}
 
 /* Step 2: new homepage visual system. Scoped .site-* selectors keep the existing
    WhatsApp Community landing page's styling and layout unchanged. */

@@ -77,7 +77,7 @@ const faqs = [
   },
 ];
 
-function HomePage() {
+export function HomePage() {
   return (
     <div className="site-page">
       <div className="site-topline">

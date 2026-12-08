@@ -190,7 +190,7 @@ export function HomePage() {
           </div>
         </section>
 
-        <section className="site-section site-clinic-section" aria-label="Clinic locations and timings">
+        <section className="site-section site-clinic-section" id="clinics" aria-label="Clinic locations and timings">
           <div className="site-container">
             <div className="site-section-heading">
               <p className="site-section-eyebrow">VISIT THE CLINIC</p>
@@ -208,7 +208,7 @@ export function HomePage() {
                   <p className="site-clinic-address">{clinic.address}</p>
                   <div className="site-clinic-timing">
                     <Clock3 aria-hidden="true" />
-                    <div><small>Clinic days</small><strong>{index === 0 ? "Monday to Thursday and Saturday" : "Daily except Sunday"}</strong></div>
+                    <div><small>Clinic days</small><strong>{clinic.days}</strong></div>
                   </div>
                   <div className="site-clinic-hours">{clinic.hours}</div>
                   <p className="site-clinic-note">{clinic.note}</p>

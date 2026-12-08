@@ -42,7 +42,7 @@ describe("homepage shared components", () => {
 describe("completed homepage content", () => {
   it("renders the requested doctor profile, credentials and all orthopaedic services", () => {
     render(<HomePage />);
-    expect(screen.getByRole("heading", { name: /expert orthopaedic care/i })).toBeInTheDocument();
+    expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent(/orthopaedic surgeon in gujrat/i);
     expect(screen.getByRole("heading", { name: /meet dr\. khaqan adeel/i })).toBeInTheDocument();
     expect(screen.getByText("MBBS")).toBeInTheDocument();
     expect(screen.getByText("MS Orthopedic Surgery")).toBeInTheDocument();

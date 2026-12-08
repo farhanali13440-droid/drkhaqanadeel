@@ -580,3 +580,236 @@ h2 { font-size: 27px; line-height: 1.3; font-weight: 800; }
   .site-mobile-contact { gap: 8px; padding-inline: max(14px, env(safe-area-inset-left)); padding-right: max(14px, env(safe-area-inset-right)); }
   .site-mobile-contact a { min-width: 0; padding-inline: 8px; }
 }
+
+/* Step 4: homepage refinement pass — type scale, section rhythm, card and
+   button consistency. Scoped to .site-* selectors; Community page untouched. */
+.site-page { font-size: 16px; line-height: 1.6; }
+.site-container, .site-header-inner, .site-footer-main { width: min(1160px, calc(100% - 64px)); }
+.site-footer-bottom { padding-inline: max(32px, calc((100% - 1160px) / 2)); }
+.site-page a:focus-visible, .site-page button:focus-visible, .site-page summary:focus-visible { outline: 3px solid #8ac8e8; outline-offset: 3px; border-radius: 6px; }
+.site-topline { font-size: 13px; letter-spacing: .01em; }
+.site-topline-inner { min-height: 44px; }
+.site-topline a { display: inline-flex; align-items: center; min-height: 44px; }
+.site-header-inner { min-height: 80px; gap: 24px; }
+.site-brand-copy strong { font-size: 17px; letter-spacing: -.02em; }
+.site-brand-copy span { font-size: 12px; font-weight: 600; letter-spacing: 0; }
+.site-desktop-nav { gap: clamp(14px, 1.8vw, 26px); }
+.site-desktop-nav a { padding-block: 12px; color: var(--site-ink); font-size: 14px; font-weight: 600; }
+.site-header-cta { min-height: 46px; padding-inline: 18px; border-radius: 8px; font-size: 14px; }
+
+.site-hero-grid { min-height: 0; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 56px; padding-block: 72px 80px; }
+.site-eyebrow { font-size: 12px; letter-spacing: .12em; }
+.site-hero-kicker { margin-top: 20px; font-size: 15px; font-weight: 600; letter-spacing: 0; }
+.site-hero h1 { margin: 12px 0 18px; font-size: clamp(34px, 4vw, 52px); line-height: 1.12; letter-spacing: -.035em; text-wrap: balance; }
+.site-hero h1 em { display: block; margin-top: 10px; font-size: .58em; font-weight: 700; line-height: 1.3; letter-spacing: -.02em; }
+.site-hero-description { max-width: 560px; color: #4a6076; font-size: 17px; line-height: 1.7; }
+.site-hero-credentials { gap: 10px; margin-top: 24px; }
+.site-hero-credentials span { padding: 8px 14px; border: 1px solid var(--site-line); border-radius: 999px; background: white; font-size: 13px; font-weight: 700; }
+.site-hero-actions { gap: 12px; margin-top: 28px; }
+.site-button-primary, .site-button-secondary { min-height: 54px; padding: 0 24px; border-radius: 8px; font-size: 15px; }
+.site-button-secondary { border-color: #b9cddc; background: white; }
+.site-button-primary svg, .site-button-secondary svg { width: 18px; height: 18px; flex: 0 0 auto; }
+.site-hero-note { margin-top: 16px; font-size: 13px; line-height: 1.6; }
+.site-hero-visual { display: grid; gap: 14px; width: 100%; max-width: 560px; padding: 0; justify-self: end; }
+.site-portrait-frame { padding: 10px; border: 1px solid var(--site-line); border-radius: 14px; background: white; aspect-ratio: auto; }
+.site-hero-badges { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+.site-experience-card, .site-patient-note { position: static; min-width: 0; padding: 16px 18px; border-radius: 12px; box-shadow: 0 10px 28px rgba(8,43,82,.08); }
+.site-experience-card > svg { width: 40px; height: 40px; padding: 9px; flex: 0 0 auto; }
+.site-experience-card strong { font-size: 18px; line-height: 1.2; }
+.site-experience-card small { font-size: 13px; }
+.site-patient-note { align-content: center; }
+.site-patient-note strong { font-size: 24px; }
+.site-patient-note span { font-size: 13px; color: rgba(255,255,255,.82); }
+
+.site-trust-grid { padding-block: 28px; }
+.site-trust-item { gap: 14px; padding-inline: 24px; }
+.site-trust-item > svg { width: 30px; height: 30px; }
+.site-trust-item strong { font-size: 16px; }
+.site-trust-item small { font-size: 13px; }
+
+.site-section { padding-block: 96px; }
+.site-section-eyebrow { font-size: 12px; letter-spacing: .14em; }
+.site-section-copy h2, .site-section-heading h2 { font-size: clamp(28px, 3vw, 40px); line-height: 1.18; letter-spacing: -.03em; text-wrap: balance; }
+.site-section-heading { max-width: 720px; margin-bottom: 48px; }
+.site-section-heading > p:last-child { font-size: 17px; line-height: 1.7; }
+.site-section-lead { margin-top: 12px; font-size: 16px; font-weight: 700; }
+.site-section-copy > p:not(.site-section-eyebrow):not(.site-section-lead) { margin-top: 18px; color: #4f6478; font-size: 16.5px; line-height: 1.75; }
+.site-text-link { min-height: 44px; margin-top: 20px; font-size: 15px; }
+.site-text-link:hover { text-decoration: underline; text-underline-offset: 4px; }
+.site-about-grid { grid-template-columns: .8fr 1.2fr; gap: 72px; }
+.site-about-mark { border-radius: 14px; background: white; box-shadow: 0 12px 36px rgba(8,43,82,.05); }
+.site-about-mark span { font-size: 12px; }
+
+.site-services-grid { gap: 24px; }
+.site-service-card { min-height: 0; border-radius: 12px; }
+.site-service-copy { padding: 22px 24px 26px; }
+.site-service-index { top: 26px; right: 24px; font-size: 12px; }
+.site-service-card h3 { padding-right: 34px; font-size: 18px; line-height: 1.35; }
+.site-service-card p { margin-top: 8px; color: #55697c; font-size: 15px; line-height: 1.65; }
+.site-section-action { display: grid; justify-items: center; gap: 18px; margin-top: 48px; text-align: center; }
+.site-section-action p { color: var(--site-ink); font-size: 16px; font-weight: 600; }
+
+.site-clinic-cards { gap: 24px; max-width: 1040px; }
+.site-clinic-card { display: flex; flex-direction: column; padding: 32px; border-radius: 14px; }
+.site-clinic-number { font-size: 12px; letter-spacing: .14em; }
+.site-clinic-card h3 { margin-top: 14px; font-size: 22px; line-height: 1.3; }
+.site-clinic-address { min-height: 0; margin-top: 8px; color: #55697c; font-size: 15px; line-height: 1.65; }
+.site-clinic-schedule { display: grid; gap: 0; margin: 22px 0 24px; padding: 6px 20px; border: 1px solid var(--site-line); border-radius: 10px; background: var(--site-ice); }
+.site-clinic-schedule > div { display: grid; grid-template-columns: 76px minmax(0, 1fr); align-items: baseline; gap: 14px; padding-block: 13px; border-bottom: 1px solid var(--site-line); }
+.site-clinic-schedule > div:last-child { border-bottom: 0; }
+.site-clinic-schedule dt { color: var(--site-muted); font-size: 12px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; }
+.site-clinic-schedule dd { margin: 0; color: var(--site-navy); font-size: 16px; font-weight: 700; line-height: 1.45; }
+.site-clinic-schedule dd.site-clinic-hours { margin-top: 0; color: var(--site-blue-dark); font-size: 22px; font-weight: 800; letter-spacing: -.02em; line-height: 1.25; }
+.site-clinic-emergency { align-self: flex-start; margin: -8px 0 24px; padding: 8px 14px; border-radius: 999px; background: #e8f6ef; font-size: 14px; }
+.site-clinic-emergency svg { width: 17px; height: 17px; }
+.site-clinic-contact { justify-content: center; min-height: 50px; margin-top: auto; padding: 0 18px; border: 1px solid #b9cddc; border-radius: 8px; font-size: 15px; transition: background .18s ease, border-color .18s ease; }
+.site-clinic-contact:hover { border-color: var(--site-blue); background: var(--site-ice); }
+.site-clinic-contact svg { width: 17px; height: 17px; }
+
+.site-appointment-steps { gap: 24px; max-width: 1040px; }
+.site-appointment-step { padding: 32px 26px; border-radius: 12px; background: white; }
+.site-appointment-step > span { font-size: 12px; }
+.site-appointment-step > svg { width: 34px; height: 34px; }
+.site-appointment-step h3 { font-size: 18px; line-height: 1.35; }
+.site-appointment-step p { color: #55697c; font-size: 15px; line-height: 1.65; }
+.site-steps-action { flex-wrap: wrap; gap: 12px; margin-top: 40px; }
+
+.site-faq-item summary { min-height: 64px; padding: 20px 4px; font-size: 17px; line-height: 1.45; }
+.site-faq-toggle { width: 34px; height: 34px; }
+.site-faq-item > p { padding: 0 52px 24px 4px; color: #4f6478; font-size: 16px; line-height: 1.75; }
+
+.site-final-cta { padding-block: 88px; }
+.site-final-cta h2 { letter-spacing: -.03em; text-wrap: balance; }
+.site-final-cta-inner > p:not(.site-section-eyebrow) { color: rgba(255,255,255,.84); font-size: 17px; line-height: 1.7; }
+.site-final-cta-actions { margin-top: 30px; }
+.site-button-light, .site-button-outline-light { min-height: 54px; padding: 0 24px; border-radius: 8px; font-size: 15px; }
+.site-button-light svg, .site-button-outline-light svg { width: 18px; height: 18px; }
+
+.site-footer-main { gap: 44px; padding-block: 72px 56px; }
+.site-footer-logo strong { font-size: 17px; }
+.site-footer-logo small { font-size: 13px; }
+.site-footer-brand > p, .site-footer-contact > p { font-size: 14.5px; line-height: 1.75; }
+.site-footer h2 { margin-bottom: 18px; font-size: 13px; letter-spacing: .1em; text-transform: uppercase; }
+.site-footer-column nav { gap: 2px; }
+.site-footer-column nav a { padding-block: 10px; font-size: 14.5px; line-height: 1.5; }
+.site-footer-community { min-height: 46px; padding: 10px 16px; border-radius: 8px; font-size: 14px; }
+.site-footer-community svg { width: 17px; height: 17px; }
+.site-footer-clinic h3 { font-size: 15.5px; }
+.site-footer-address, .site-footer-hours { font-size: 14px; line-height: 1.6; }
+.site-footer-address svg, .site-footer-hours svg { width: 15px; height: 15px; margin-top: 4px; }
+.site-footer-note { margin-left: 23px; font-size: 13px; color: #a3b9cb; }
+.site-footer-phone > svg { width: 42px; height: 42px; padding: 11px; }
+.site-footer-phone small { font-size: 13px; }
+.site-footer-phone strong { font-size: 20px; }
+.site-footer-appointment { min-height: 44px; margin-top: 14px; font-size: 14.5px; }
+.site-footer-appointment svg { width: 16px; height: 16px; }
+.site-footer-bottom p { color: #a3b9cb; font-size: 13px; }
+
+@media (max-width: 1120px) {
+  .site-brand { min-width: 0; }
+  .site-desktop-nav { gap: 14px; }
+  .site-desktop-nav a { font-size: 13px; }
+  .site-header-cta { padding-inline: 14px; font-size: 13px; }
+  .site-hero-grid { gap: 40px; }
+  .site-about-grid { gap: 48px; }
+}
+@media (max-width: 1023px) {
+  .site-desktop-nav { display: none; }
+  .site-header-cta { margin-left: auto; }
+  .site-menu-toggle { display: inline-flex; width: 46px; height: 46px; flex: 0 0 auto; }
+  .site-mobile-nav { position: absolute; top: 100%; left: 0; right: 0; display: grid; gap: 0; padding: 8px 24px 20px; border-top: 1px solid var(--site-line); background: white; box-shadow: 0 18px 28px rgba(8,43,82,.1); }
+  .site-mobile-nav > a { padding: 14px 4px; border-bottom: 1px solid #edf2f6; color: var(--site-navy); font-size: 16px; font-weight: 700; text-decoration: none; }
+  .site-mobile-nav > a.site-mobile-nav-cta { display: flex; align-items: center; justify-content: center; gap: 8px; min-height: 50px; margin-top: 14px; padding: 13px; border: 0; border-radius: 8px; color: white; background: var(--site-blue); }
+  .site-mobile-nav-cta svg { width: 18px; height: 18px; }
+  .site-hero-grid { grid-template-columns: minmax(0, 1fr); gap: 40px; padding-block: 56px 64px; }
+  .site-hero-copy { max-width: 720px; }
+  .site-hero-description { max-width: 640px; }
+  .site-hero-visual { max-width: 640px; justify-self: center; }
+  .site-services-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+  .site-section { padding-block: 76px; }
+}
+@media (max-width: 860px) {
+  .site-container, .site-header-inner, .site-footer-main { width: min(100% - 48px, 720px); }
+  .site-trust-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); padding-block: 8px; }
+  .site-trust-item, .site-trust-item:first-child { padding: 18px 16px; border-right: 0; }
+  .site-trust-item:nth-child(odd) { border-right: 1px solid var(--site-line); }
+  .site-trust-item:nth-child(1), .site-trust-item:nth-child(2) { border-bottom: 1px solid var(--site-line); }
+  .site-about-grid { grid-template-columns: .75fr 1.25fr; gap: 36px; }
+  .site-clinic-card { padding: 24px; }
+  .site-clinic-schedule { padding-inline: 16px; }
+  .site-clinic-schedule > div { grid-template-columns: minmax(0, 1fr); gap: 2px; }
+  .site-appointment-steps { gap: 16px; }
+  .site-appointment-step { padding: 28px 18px; }
+  .site-footer-bottom { padding-inline: 24px; }
+}
+@media (max-width: 600px) {
+  .site-page { padding-bottom: calc(82px + env(safe-area-inset-bottom)); }
+  .site-container, .site-header-inner, .site-footer-main { width: calc(100% - 40px); }
+  .site-topline { font-size: 13px; }
+  .site-topline-inner { min-height: 44px; justify-content: center; font-size: 13px; }
+  .site-topline-inner > span { display: none; }
+  .site-header-inner { min-height: 68px; gap: 10px; }
+  .site-header-cta { display: none; }
+  .site-menu-toggle { margin-left: auto; }
+  .site-brand-copy strong { font-size: 15.5px; }
+  .site-brand-copy span { font-size: 11.5px; }
+  .site-mobile-nav { padding-inline: 20px; }
+  .site-hero-grid { gap: 32px; padding-block: 40px 48px; }
+  .site-eyebrow { font-size: 11px; letter-spacing: .08em; }
+  .site-hero-kicker { margin-top: 16px; font-size: 14px; }
+  .site-hero h1 { font-size: clamp(31px, 9vw, 38px); line-height: 1.15; }
+  .site-hero h1 em { font-size: .62em; }
+  .site-hero-description { font-size: 16px; line-height: 1.65; }
+  .site-hero-credentials { gap: 8px; margin-top: 20px; }
+  .site-hero-credentials span { padding: 7px 12px; font-size: 13px; }
+  .site-hero-credentials svg { width: 16px; height: 16px; }
+  .site-hero-actions { margin-top: 24px; }
+  .site-button-primary, .site-button-secondary { width: 100%; min-height: 54px; font-size: 15px; }
+  .site-hero-note { font-size: 13px; }
+  .site-hero-visual { padding: 0; }
+  .site-portrait-frame { padding: 6px; border-radius: 12px; }
+  .site-hero-badges { gap: 10px; }
+  .site-experience-card, .site-patient-note { gap: 10px; padding: 12px; }
+  .site-experience-card > svg { width: 34px; height: 34px; padding: 8px; }
+  .site-experience-card strong { font-size: 16px; }
+  .site-experience-card small, .site-patient-note span { font-size: 12.5px; }
+  .site-patient-note strong { font-size: 20px; }
+  .site-trust-item, .site-trust-item:first-child { gap: 10px; padding: 16px 10px; }
+  .site-trust-item > svg { width: 24px; height: 24px; }
+  .site-trust-item strong { font-size: 14.5px; }
+  .site-trust-item small { font-size: 12.5px; }
+  .site-section { padding-block: 60px; }
+  .site-about-grid { grid-template-columns: minmax(0, 1fr); gap: 32px; }
+  .site-section-copy h2, .site-section-heading h2 { font-size: 28px; }
+  .site-section-heading { margin-bottom: 32px; }
+  .site-section-heading > p:last-child { font-size: 16px; }
+  .site-section-lead { font-size: 15px; }
+  .site-section-copy > p:not(.site-section-eyebrow):not(.site-section-lead) { font-size: 16px; }
+  .site-services-grid { grid-template-columns: minmax(0, 1fr); gap: 16px; }
+  .site-service-copy { padding: 20px 20px 22px; }
+  .site-service-index { top: 23px; right: 20px; }
+  .site-service-card h3 { font-size: 17px; }
+  .site-service-card p { font-size: 15px; }
+  .site-section-action { margin-top: 32px; }
+  .site-clinic-cards { gap: 16px; }
+  .site-clinic-card { padding: 22px 20px; }
+  .site-clinic-card h3 { font-size: 20px; }
+  .site-clinic-schedule > div { grid-template-columns: 68px minmax(0, 1fr); gap: 12px; }
+  .site-clinic-schedule dd.site-clinic-hours { font-size: 20px; }
+  .site-appointment-steps { gap: 12px; }
+  .site-appointment-step { grid-template-columns: 40px minmax(0, 1fr); padding: 20px 18px; }
+  .site-appointment-step > svg { width: 30px; height: 30px; }
+  .site-appointment-step h3 { padding-right: 30px; font-size: 17px; }
+  .site-appointment-step p { font-size: 15px; }
+  .site-steps-action { margin-top: 28px; }
+  .site-faq-item summary { padding-block: 18px; font-size: 16px; }
+  .site-faq-item > p { padding-right: 8px; font-size: 15.5px; }
+  .site-final-cta { padding-block: 60px; }
+  .site-final-cta h2 { font-size: 28px; }
+  .site-final-cta-inner > p:not(.site-section-eyebrow) { font-size: 16px; }
+  .site-footer-main { gap: 36px; padding-block: 52px 36px; }
+  .site-footer-bottom { padding: 18px 20px calc(18px + env(safe-area-inset-bottom)); }
+  .site-mobile-contact { gap: 10px; padding: 10px 20px calc(10px + env(safe-area-inset-bottom)); }
+  .site-mobile-contact a { min-height: 52px; border-radius: 8px; font-size: 15px; }
+  .site-mobile-contact svg { width: 19px; height: 19px; }
+}

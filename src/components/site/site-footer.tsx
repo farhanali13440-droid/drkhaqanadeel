@@ -22,8 +22,8 @@ export function SiteFooter() {
             </span>
           </a>
           <p>
-            Consultant Orthopaedic Surgeon providing specialist care for fractures,
-            joint conditions and orthopaedic concerns in Gujrat.
+            Consultant orthopaedic surgeon in Gujrat, caring for fractures,
+            joint conditions and other bone and joint problems.
           </p>
           <a className="site-footer-community" href={WHATSAPP_COMMUNITY_ROUTE}>
             <MessageCircle aria-hidden="true" />
@@ -56,7 +56,7 @@ export function SiteFooter() {
 
         <div className="site-footer-contact">
           <h2>Get in Touch</h2>
-          <p>For appointments and clinic information, contact the appointment number.</p>
+          <p>For appointments and clinic information, call or send a WhatsApp message.</p>
           <a className="site-footer-phone" href={PHONE_TEL_URL}>
             <Phone aria-hidden="true" />
             <span><small>Call or WhatsApp</small><strong>{PHONE_DISPLAY}</strong></span>

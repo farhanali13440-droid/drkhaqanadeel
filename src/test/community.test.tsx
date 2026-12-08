@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { clinics } from "@/lib/clinics";
-import { APPOINTMENT_WHATSAPP_LINK, WHATSAPP_COMMUNITY_LINK } from "@/routes/index";
+import { APPOINTMENT_WHATSAPP_LINK, WHATSAPP_COMMUNITY_LINK } from "@/routes/whatsapp-community";
 
 describe("WhatsApp destinations", () => {
   it("uses the supplied WhatsApp community invite", () => {

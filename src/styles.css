@@ -436,8 +436,8 @@ h2 { font-size: 27px; line-height: 1.3; font-weight: 800; }
 .site-section { padding-block: 88px; }
 .site-about-section { background: #f7fafc; }
 .site-about-grid { display: grid; grid-template-columns: .72fr 1.28fr; align-items: center; gap: 85px; }
-.site-about-mark { min-height: 280px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 18px; border: 1px solid #d8e7f1; border-radius: 12px; color: var(--site-blue); background: radial-gradient(circle at 50% 40%, #fff 0, #edf6fb 72%); }
-.site-about-mark svg { width: 86px; height: 86px; stroke-width: 1.15; }
+.site-about-mark { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 18px; padding: 16px; border: 1px solid var(--site-line); border-radius: 12px; color: var(--site-blue); background: var(--site-ice); }
+.site-about-mark img { display: block; width: min(100%, 300px); max-width: 100%; height: auto; object-fit: contain; }
 .site-about-mark span { color: var(--site-navy); font-size: 11px; font-weight: 800; letter-spacing: .18em; line-height: 1.7; text-align: center; }
 .site-section-copy { max-width: 680px; }
 .site-section-eyebrow { color: var(--site-blue); font-size: 10px; font-weight: 800; letter-spacing: .16em; }
@@ -508,7 +508,6 @@ h2 { font-size: 27px; line-height: 1.3; font-weight: 800; }
 @media (max-width: 860px) {
   .site-section { padding-block: 68px; }
   .site-about-grid { grid-template-columns: .7fr 1.3fr; gap: 35px; }
-  .site-about-mark { min-height: 230px; }
   .site-services-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .site-clinic-card { padding: 24px; }
 }
@@ -523,8 +522,6 @@ h2 { font-size: 27px; line-height: 1.3; font-weight: 800; }
   .site-trust-item small { font-size: 8px; }
   .site-section { padding-block: 52px; }
   .site-about-grid { grid-template-columns: 1fr; gap: 27px; }
-  .site-about-mark { min-height: 165px; }
-  .site-about-mark svg { width: 57px; height: 57px; }
   .site-section-copy { text-align: center; }
   .site-section-copy h2, .site-section-heading h2 { font-size: 27px; }
   .site-section-copy > p:not(.site-section-eyebrow):not(.site-section-lead) { font-size: 11px; text-align: left; }

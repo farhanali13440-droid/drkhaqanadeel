@@ -16,6 +16,7 @@ import {
   Users,
 } from "lucide-react";
 import heroConsultationAsset from "@/assets/orthopaedic-surgeon-gujrat-dr-khaqan-adeel.jpg.asset.json";
+import aboutDoctorAsset from "@/assets/dr-khaqan-adeel-orthopaedic-surgeon-gujrat.jpg.asset.json";
 import consultationAsset from "@/assets/orthopaedic-consultation-gujrat.jpg.asset.json";
 import fractureAsset from "@/assets/fracture-trauma-care-gujrat.jpg.asset.json";
 import kneeSportsAsset from "@/assets/knee-sports-injuries-treatment-gujrat.jpg.asset.json";
@@ -158,7 +159,10 @@ export function HomePage() {
 
         <section className="site-section site-about-section" id="about">
           <div className="site-container site-about-grid">
-            <div className="site-about-mark"><Bone aria-hidden="true" /><span>PRECISION<br />ORTHOPAEDIC</span></div>
+            <div className="site-about-mark">
+              <img src={aboutDoctorAsset.url} alt="Dr Khaqan Adeel consultant orthopaedic surgeon in Gujrat" width="1112" height="1415" loading="lazy" decoding="async" />
+              <span>PRECISION<br />ORTHOPAEDIC</span>
+            </div>
             <div className="site-section-copy">
               <p className="site-section-eyebrow">ABOUT THE DOCTOR</p>
               <h2>Meet Dr. Khaqan Adeel</h2>

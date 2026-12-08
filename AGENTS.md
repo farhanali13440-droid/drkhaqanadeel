@@ -35,4 +35,5 @@ use the editor.
 - Keep community benefit images in their benefit data entries as CDN asset pointers and render them at a shared aspect ratio; this preserves image-to-topic matching and stable card dimensions.
 - Keep homepage service images and alt text in their service data entries using CDN pointers with original filenames and a shared aspect ratio; this preserves topic matching and reserves image space across screen sizes.
 - Render the homepage hero photo at its natural aspect ratio with object-contain and reserve framing space for its existing badges so no image content is obscured.
+- Keep the homepage About portrait in its existing visual column using a filename-preserving CDN pointer and natural-height object-contain rendering to prevent cropping at any breakpoint.
 - Count visitor events only through recordEvent (src/lib/tracking.functions.ts) and the record_event database function, which keep one running total per day, event type and UTM triple; count only on the published host (isCountedHost), and never add per-visitor rows, headers, IPs, cookies or third-party trackers, because the owner requires anonymous aggregate counts only.

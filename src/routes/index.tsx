@@ -35,7 +35,7 @@ function HomePage() {
       <main>
         <section className="site-hero" id="home">
           <div className="site-container site-hero-grid">
-            <div className="site-hero-copy">
+            <div className="site-hero-copy" id="about">
               <span className="site-eyebrow"><span /> PRECISION ORTHOPAEDIC · GUJRAT</span>
               <p className="site-hero-kicker">Consultant Orthopaedic Surgeon</p>
               <h1>Move with confidence.<br /><em>Live with less pain.</em></h1>
@@ -79,7 +79,7 @@ function HomePage() {
           <div className="site-hero-bottom-line" />
         </section>
 
-        <section className="site-intro-strip" aria-label="Practice overview">
+        <section className="site-intro-strip" id="services" aria-label="Practice overview">
           <div className="site-container site-intro-grid">
             <div><span className="site-intro-number">01</span><span><strong>Orthopaedic Consultation</strong><small>Assessment and care planning</small></span></div>
             <div><span className="site-intro-number">02</span><span><strong>Fracture Surgery</strong><small>Specialist fracture management</small></span></div>
@@ -87,7 +87,7 @@ function HomePage() {
           </div>
         </section>
 
-        <div className="site-container site-next-phase">
+        <div className="site-container site-next-phase" id="faqs">
           <p>Precision Orthopaedic · Gujrat</p>
           <h2>Explore the practice</h2>
           <span>Detailed information about the doctor, services, clinics and frequently asked questions will be added in the next homepage build step.</span>

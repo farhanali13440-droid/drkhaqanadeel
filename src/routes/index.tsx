@@ -15,7 +15,7 @@ import {
   Stethoscope,
   Users,
 } from "lucide-react";
-import doctorPortraitAsset from "@/assets/dr-khaqan-adeel-portrait.jpeg.asset.json";
+import heroConsultationAsset from "@/assets/orthopaedic-surgeon-gujrat-dr-khaqan-adeel.jpg.asset.json";
 import consultationAsset from "@/assets/orthopaedic-consultation-gujrat.jpg.asset.json";
 import fractureAsset from "@/assets/fracture-trauma-care-gujrat.jpg.asset.json";
 import kneeSportsAsset from "@/assets/knee-sports-injuries-treatment-gujrat.jpg.asset.json";
@@ -130,10 +130,10 @@ export function HomePage() {
             <div className="site-hero-visual">
               <div className="site-portrait-frame">
                 <img
-                  src={doctorPortraitAsset.url}
-                  alt="Dr. Khaqan Adeel, Consultant Orthopaedic Surgeon"
-                  width="420"
-                  height="534"
+                  src={heroConsultationAsset.url}
+                  alt="Dr Khaqan Adeel orthopaedic surgeon consulting a patient in Gujrat"
+                  width="1600"
+                  height="900"
                   fetchPriority="high"
                 />
               </div>

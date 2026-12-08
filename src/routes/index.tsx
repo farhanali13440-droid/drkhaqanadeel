@@ -104,13 +104,13 @@ export function HomePage() {
         <section className="site-hero" id="home">
           <div className="site-container site-hero-grid">
             <div className="site-hero-copy">
-              <span className="site-eyebrow"><span /> PRECISION ORTHOPAEDIC · GUJRAT</span>
-              <p className="site-hero-kicker">Dr. Khaqan Adeel · Consultant Orthopaedic Surgeon</p>
-              <h1>Expert orthopaedic care.<br /><em>Move with confidence.</em></h1>
+              <span className="site-eyebrow"><span /> CONSULTANT ORTHOPAEDIC SURGEON · GUJRAT</span>
+              <p className="site-hero-kicker">Dr. Khaqan Adeel · MBBS, MS Orthopedic Surgery</p>
+              <h1>Orthopaedic Surgeon in Gujrat.<br /><em>Care that keeps you moving.</em></h1>
               <p className="site-hero-description">
-                Orthopaedic consultation and surgical care in Gujrat for fractures,
-                joint conditions, injuries and concerns that affect your movement.
-                Get clear guidance on the next step for your bone and joint health.
+                Expert orthopaedic OPD consultation and surgical care for fracture
+                surgery, joint replacement, knee pain and sports injuries. Get a
+                clear assessment and treatment plan from an experienced surgeon.
               </p>
               <div className="site-hero-credentials">
                 <span><BadgeCheck aria-hidden="true" /> MBBS, MS Orthopedic Surgery</span>

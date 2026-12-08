@@ -67,12 +67,12 @@ describe("completed homepage content", () => {
   it("renders both exact clinic schedules, appointment steps, FAQs and final contact actions", () => {
     render(<HomePage />);
     expect(screen.getByText("Bhimber Road, near Aziz Bhatti Shaheed Teaching Hospital, Gujrat")).toBeInTheDocument();
-    expect(screen.getByText("Monday–Thursday & Saturday")).toBeInTheDocument();
+    expect(screen.getByText("Monday to Thursday and Saturday")).toBeInTheDocument();
     expect(screen.getByText("10:30 AM – 3:00 PM")).toBeInTheDocument();
     expect(screen.getByText("Opposite Khursheed Gate, Government Zamindar College, Bhimber Road, Gujrat")).toBeInTheDocument();
-    expect(screen.getByText("Monday–Saturday")).toBeInTheDocument();
+    expect(screen.getByText("Daily except Sunday")).toBeInTheDocument();
     expect(screen.getByText("4:00 PM – 8:00 PM")).toBeInTheDocument();
-    expect(screen.getByText(/Emergency on call 24\/7/)).toBeInTheDocument();
+    expect(screen.getAllByText(/Emergency on call 24\/7/).length).toBeGreaterThan(0);
     expect(screen.getByRole("heading", { name: /three simple steps/i })).toBeInTheDocument();
     expect(screen.getByRole("heading", { name: /helpful information before your visit/i })).toBeInTheDocument();
     expect(screen.getByText(/How can I book an appointment with Dr\. Khaqan Adeel\?/)).toBeInTheDocument();

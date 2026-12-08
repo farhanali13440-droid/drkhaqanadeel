@@ -42,7 +42,7 @@ export function SiteFooter() {
           </nav>
         </div>
 
-        <div className="site-footer-clinics" id="clinics">
+        <div className="site-footer-clinics">
           <h2>Clinic Locations & Timings</h2>
           {footerClinics.map((clinic) => (
             <section className="site-footer-clinic" key={clinic.name}>

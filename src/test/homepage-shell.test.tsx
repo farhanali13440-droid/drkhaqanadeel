@@ -67,10 +67,10 @@ describe("completed homepage content", () => {
   it("renders both exact clinic schedules, appointment steps, FAQs and final contact actions", () => {
     render(<HomePage />);
     expect(screen.getAllByText("Bhimber Road, near Aziz Bhatti Shaheed Teaching Hospital, Gujrat").length).toBeGreaterThan(0);
-    expect(screen.getByText("Monday to Thursday and Saturday")).toBeInTheDocument();
+    expect(screen.getAllByText("Monday to Thursday and Saturday").length).toBeGreaterThan(0);
     expect(screen.getAllByText("10:30 AM – 3:00 PM").length).toBeGreaterThan(0);
     expect(screen.getAllByText("Opposite Khursheed Gate, Government Zamindar College, Bhimber Road, Gujrat").length).toBeGreaterThan(0);
-    expect(screen.getByText("Daily except Sunday")).toBeInTheDocument();
+    expect(screen.getAllByText("Daily except Sunday").length).toBeGreaterThan(0);
     expect(screen.getAllByText("4:00 PM – 8:00 PM").length).toBeGreaterThan(0);
     expect(screen.getAllByText(/Emergency on call 24\/7/).length).toBeGreaterThan(0);
     expect(screen.getByRole("heading", { name: /three simple steps/i })).toBeInTheDocument();

@@ -1,6 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
 import {
-  Activity,
   ArrowDown,
   ArrowRight,
   ArrowUpRight,
@@ -9,7 +8,6 @@ import {
   CalendarCheck,
   CheckCircle2,
   Clock3,
-  HeartPulse,
   MapPin,
   MessageCircle,
   Phone,
@@ -18,6 +16,15 @@ import {
   Users,
 } from "lucide-react";
 import doctorPortraitAsset from "@/assets/dr-khaqan-adeel-portrait.jpeg.asset.json";
+import consultationAsset from "@/assets/orthopaedic-consultation-gujrat.jpg.asset.json";
+import fractureAsset from "@/assets/fracture-trauma-care-gujrat.jpg.asset.json";
+import kneeSportsAsset from "@/assets/knee-sports-injuries-treatment-gujrat.jpg.asset.json";
+import hipAsset from "@/assets/hip-joint-replacement-gujrat.jpg.asset.json";
+import shoulderAsset from "@/assets/shoulder-upper-limb-care-gujrat.jpg.asset.json";
+import footAnkleAsset from "@/assets/foot-ankle-care-gujrat.jpg.asset.json";
+import spineAsset from "@/assets/spine-back-care-gujrat.jpg.asset.json";
+import paediatricAsset from "@/assets/paediatric-orthopaedics-gujrat.jpg.asset.json";
+import rehabilitationAsset from "@/assets/joint-injections-rehabilitation-gujrat.jpg.asset.json";
 import { MobileContactBar } from "@/components/site/mobile-contact-bar";
 import { SiteFooter } from "@/components/site/site-footer";
 import { SiteHeader } from "@/components/site/site-header";
@@ -38,20 +45,24 @@ export const Route = createFileRoute("/")({
         content:
           "Consult Dr. Khaqan Adeel, MBBS, MS Orthopedic Surgery, Consultant Orthopaedic Surgeon in Gujrat. Explore orthopaedic services, clinic timings and appointment options.",
       },
+      { property: "og:title", content: "Dr. Khaqan Adeel | Consultant Orthopaedic Surgeon in Gujrat" },
+      { property: "og:description", content: "Consult Dr. Khaqan Adeel, MBBS, MS Orthopedic Surgery, Consultant Orthopaedic Surgeon in Gujrat. Explore orthopaedic services, clinic timings and appointment options." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
     ],
   }),
 });
 
 const services = [
-  { title: "Orthopaedic Consultation", description: "Clinical assessment and guidance for bone, joint and muscle concerns.", icon: Stethoscope },
-  { title: "Fracture and Trauma Care", description: "Assessment and treatment planning for fractures and orthopaedic injuries.", icon: Bone },
-  { title: "Knee and Sports Injuries", description: "Evaluation of knee pain and injuries related to sports and activity.", icon: Activity },
-  { title: "Hip and Joint Replacement", description: "Consultation for hip and other joint conditions, including replacement options.", icon: ShieldCheck },
-  { title: "Shoulder and Upper Limb", description: "Care for shoulder, arm, elbow and upper-limb conditions.", icon: HeartPulse },
-  { title: "Foot and Ankle", description: "Assessment of foot, ankle and related mobility concerns.", icon: CheckCircle2 },
-  { title: "Spine and Back", description: "Orthopaedic assessment for back and spine-related concerns.", icon: Activity },
-  { title: "Paediatric Orthopaedics", description: "Orthopaedic consultation for bone and joint concerns in children.", icon: Users },
-  { title: "Injections and Rehabilitation", description: "Treatment planning that may include injections and rehabilitation guidance.", icon: HeartPulse },
+  { title: "Orthopaedic Consultation", description: "Clinical assessment and guidance for bone, joint and muscle concerns.", image: consultationAsset, alt: "Orthopaedic consultation with Dr Khaqan reviewing a knee X-ray with a patient in Gujrat" },
+  { title: "Fracture and Trauma Care", description: "Assessment and treatment planning for fractures and orthopaedic injuries.", image: fractureAsset, alt: "Fracture and trauma care for a patient with a blue forearm splint in Gujrat" },
+  { title: "Knee and Sports Injuries", description: "Evaluation of knee pain and injuries related to sports and activity.", image: kneeSportsAsset, alt: "Knee and sports injury examination for an athlete by an orthopaedic doctor in Gujrat" },
+  { title: "Hip and Joint Replacement", description: "Consultation for hip and other joint conditions, including replacement options.", image: hipAsset, alt: "Hip replacement implant explained to a senior patient during joint replacement consultation in Gujrat" },
+  { title: "Shoulder and Upper Limb", description: "Care for shoulder, arm, elbow and upper-limb conditions.", image: shoulderAsset, alt: "Shoulder and upper limb examination by an orthopaedic doctor in Gujrat" },
+  { title: "Foot and Ankle", description: "Assessment of foot, ankle and related mobility concerns.", image: footAnkleAsset, alt: "Foot and ankle examination with an ankle X-ray at an orthopaedic clinic in Gujrat" },
+  { title: "Spine and Back", description: "Orthopaedic assessment for back and spine-related concerns.", image: spineAsset, alt: "Spine and lower back examination with a spine model and scan in Gujrat" },
+  { title: "Paediatric Orthopaedics", description: "Orthopaedic consultation for bone and joint concerns in children.", image: paediatricAsset, alt: "Paediatric orthopaedic knee examination for a child with a parent in Gujrat" },
+  { title: "Injections and Rehabilitation", description: "Treatment planning that may include injections and rehabilitation guidance.", image: rehabilitationAsset, alt: "Knee joint injection and rehabilitation treatment at an orthopaedic clinic in Gujrat" },
 ];
 
 const faqs = [
@@ -178,12 +189,14 @@ export function HomePage() {
               <p>Explore the orthopaedic concerns you can discuss during a consultation.</p>
             </div>
             <div className="site-services-grid">
-              {services.map(({ title, description, icon: Icon }, index) => (
+              {services.map(({ title, description, image, alt }, index) => (
                 <article className="site-service-card" key={title}>
-                  <div className="site-service-icon"><Icon aria-hidden="true" /></div>
-                  <span className="site-service-index">{String(index + 1).padStart(2, "0")}</span>
-                  <h3>{title}</h3>
-                  <p>{description}</p>
+                  <img className="site-service-image" src={image.url} alt={alt} width="1200" height="675" loading="lazy" decoding="async" />
+                  <div className="site-service-copy">
+                    <span className="site-service-index">{String(index + 1).padStart(2, "0")}</span>
+                    <h3>{title}</h3>
+                    <p>{description}</p>
+                  </div>
                 </article>
               ))}
             </div>

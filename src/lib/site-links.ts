@@ -16,14 +16,14 @@ export const footerClinics = [
   {
     name: "Gujrat Hospital",
     address: "Bhimber Road, near Aziz Bhatti Shaheed Teaching Hospital, Gujrat",
-    days: "Monday–Thursday & Saturday",
+    days: "Monday to Thursday and Saturday",
     hours: "10:30 AM – 3:00 PM",
     note: "Friday & Sunday off · Emergency on call 24/7",
   },
   {
     name: "Bukhari Surgical Hospital",
     address: "Opposite Khursheed Gate, Government Zamindar College, Bhimber Road, Gujrat",
-    days: "Monday–Saturday",
+    days: "Daily except Sunday",
     hours: "4:00 PM – 8:00 PM",
     note: "Sunday off",
   },

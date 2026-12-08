@@ -18,7 +18,7 @@ export const footerClinics = [
     address: "Bhimber Road, near Aziz Bhatti Shaheed Teaching Hospital, Gujrat",
     days: "Monday to Thursday and Saturday",
     hours: "10:30 AM – 3:00 PM",
-    note: "Friday & Sunday off · Emergency on call 24/7",
+    note: "Friday and Sunday off · Emergency on call 24/7",
   },
   {
     name: "Bukhari Surgical Hospital",

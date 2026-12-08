@@ -3,6 +3,7 @@ import { render, screen } from "@testing-library/react";
 import { SiteFooter } from "@/components/site/site-footer";
 import { SiteHeader } from "@/components/site/site-header";
 import { MobileContactBar } from "@/components/site/mobile-contact-bar";
+import { HomePage } from "@/routes/index";
 import {
   APPOINTMENT_WHATSAPP_URL,
   footerClinics,
@@ -34,5 +35,48 @@ describe("homepage shared components", () => {
     render(<MobileContactBar />);
     expect(screen.getByRole("link", { name: /call now/i })).toHaveAttribute("href", PHONE_TEL_URL);
     expect(screen.getByRole("link", { name: /whatsapp/i })).toHaveAttribute("href", APPOINTMENT_WHATSAPP_URL);
+  });
+});
+
+
+describe("completed homepage content", () => {
+  it("renders the requested doctor profile, credentials and all orthopaedic services", () => {
+    render(<HomePage />);
+    expect(screen.getByRole("heading", { name: /expert orthopaedic care/i })).toBeInTheDocument();
+    expect(screen.getByRole("heading", { name: /meet dr\. khaqan adeel/i })).toBeInTheDocument();
+    expect(screen.getByText("MBBS")).toBeInTheDocument();
+    expect(screen.getByText("MS Orthopedic Surgery")).toBeInTheDocument();
+    expect(screen.getAllByText(/14 Years/).length).toBeGreaterThan(0);
+    expect(screen.getByText("5,000+")).toBeInTheDocument();
+
+    for (const service of [
+      "Orthopaedic Consultation",
+      "Fracture and Trauma Care",
+      "Knee and Sports Injuries",
+      "Hip and Joint Replacement",
+      "Shoulder and Upper Limb",
+      "Foot and Ankle",
+      "Spine and Back",
+      "Paediatric Orthopaedics",
+      "Injections and Rehabilitation",
+    ]) {
+      expect(screen.getByRole("heading", { name: service })).toBeInTheDocument();
+    }
+  });
+
+  it("renders both exact clinic schedules, appointment steps, FAQs and final contact actions", () => {
+    render(<HomePage />);
+    expect(screen.getByText("Bhimber Road, near Aziz Bhatti Shaheed Teaching Hospital, Gujrat")).toBeInTheDocument();
+    expect(screen.getByText("Monday–Thursday & Saturday")).toBeInTheDocument();
+    expect(screen.getByText("10:30 AM – 3:00 PM")).toBeInTheDocument();
+    expect(screen.getByText("Opposite Khursheed Gate, Government Zamindar College, Bhimber Road, Gujrat")).toBeInTheDocument();
+    expect(screen.getByText("Monday–Saturday")).toBeInTheDocument();
+    expect(screen.getByText("4:00 PM – 8:00 PM")).toBeInTheDocument();
+    expect(screen.getByText(/Emergency on call 24\/7/)).toBeInTheDocument();
+    expect(screen.getByRole("heading", { name: /three simple steps/i })).toBeInTheDocument();
+    expect(screen.getByRole("heading", { name: /helpful information before your visit/i })).toBeInTheDocument();
+    expect(screen.getByText(/How can I book an appointment with Dr\. Khaqan Adeel\?/)).toBeInTheDocument();
+    expect(screen.getAllByRole("link", { name: /book on whatsapp/i }).length).toBeGreaterThan(0);
+    expect(screen.getAllByRole("link", { name: /call 03334545909/i }).length).toBeGreaterThan(0);
   });
 });

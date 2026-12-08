@@ -561,3 +561,27 @@ h2 { font-size: 27px; line-height: 1.3; font-weight: 800; }
 @media (prefers-reduced-motion: reduce) {
   .site-service-card, .site-faq-toggle { transition: none; }
 }
+
+
+/* Final responsive and anchor safeguards for the homepage only. */
+.site-page { min-width: 0; overflow-x: clip; }
+.site-page [id] { scroll-margin-top: 108px; }
+.site-page img { max-width: 100%; }
+.site-page p,
+.site-page h1,
+.site-page h2,
+.site-page h3,
+.site-page a { overflow-wrap: anywhere; }
+.site-page .site-container,
+.site-page .site-header-inner,
+.site-page .site-footer-main,
+.site-page .site-hero-grid > *,
+.site-page .site-about-grid > *,
+.site-page .site-services-grid > *,
+.site-page .site-clinic-cards > *,
+.site-page .site-appointment-steps > * { min-width: 0; }
+@media (max-width: 600px) {
+  .site-page { padding-bottom: calc(76px + env(safe-area-inset-bottom)); }
+  .site-mobile-contact { gap: 8px; padding-inline: max(14px, env(safe-area-inset-left)); padding-right: max(14px, env(safe-area-inset-right)); }
+  .site-mobile-contact a { min-width: 0; padding-inline: 8px; }
+}

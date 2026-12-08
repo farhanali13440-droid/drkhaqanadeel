@@ -1,24 +1,81 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { ArrowDown, ArrowUpRight, BadgeCheck, Bone, CalendarDays, MessageCircle } from "lucide-react";
+import {
+  Activity,
+  ArrowDown,
+  ArrowRight,
+  ArrowUpRight,
+  BadgeCheck,
+  Bone,
+  CalendarCheck,
+  CheckCircle2,
+  Clock3,
+  HeartPulse,
+  MapPin,
+  MessageCircle,
+  Phone,
+  ShieldCheck,
+  Stethoscope,
+  Users,
+} from "lucide-react";
 import doctorPortraitAsset from "@/assets/dr-khaqan-adeel-portrait.jpeg.asset.json";
 import { MobileContactBar } from "@/components/site/mobile-contact-bar";
 import { SiteFooter } from "@/components/site/site-footer";
 import { SiteHeader } from "@/components/site/site-header";
-import { APPOINTMENT_WHATSAPP_URL, PHONE_TEL_URL } from "@/lib/site-links";
+import {
+  APPOINTMENT_WHATSAPP_URL,
+  footerClinics,
+  PHONE_DISPLAY,
+  PHONE_TEL_URL,
+} from "@/lib/site-links";
 
 export const Route = createFileRoute("/")({
   component: HomePage,
   head: () => ({
     meta: [
-      { title: "Dr. Khaqan Adeel | Consultant Orthopaedic Surgeon, Gujrat" },
+      { title: "Dr. Khaqan Adeel | Consultant Orthopaedic Surgeon in Gujrat" },
       {
         name: "description",
         content:
-          "Meet Dr. Khaqan Adeel, Consultant Orthopaedic Surgeon at Precision Orthopaedic, Gujrat. Explore orthopaedic care, clinic timings and appointment information.",
+          "Consult Dr. Khaqan Adeel, MBBS, MS Orthopedic Surgery, Consultant Orthopaedic Surgeon in Gujrat. Explore orthopaedic services, clinic timings and appointment options.",
       },
     ],
   }),
 });
+
+const services = [
+  { title: "Orthopaedic Consultation", description: "Clinical assessment and guidance for bone, joint and muscle concerns.", icon: Stethoscope },
+  { title: "Fracture and Trauma Care", description: "Assessment and treatment planning for fractures and orthopaedic injuries.", icon: Bone },
+  { title: "Knee and Sports Injuries", description: "Evaluation of knee pain and injuries related to sports and activity.", icon: Activity },
+  { title: "Hip and Joint Replacement", description: "Consultation for hip and other joint conditions, including replacement options.", icon: ShieldCheck },
+  { title: "Shoulder and Upper Limb", description: "Care for shoulder, arm, elbow and upper-limb conditions.", icon: HeartPulse },
+  { title: "Foot and Ankle", description: "Assessment of foot, ankle and related mobility concerns.", icon: CheckCircle2 },
+  { title: "Spine and Back", description: "Orthopaedic assessment for back and spine-related concerns.", icon: Activity },
+  { title: "Paediatric Orthopaedics", description: "Orthopaedic consultation for bone and joint concerns in children.", icon: Users },
+  { title: "Injections and Rehabilitation", description: "Treatment planning that may include injections and rehabilitation guidance.", icon: HeartPulse },
+];
+
+const faqs = [
+  {
+    question: "How can I book an appointment with Dr. Khaqan Adeel?",
+    answer: "You can request an appointment through WhatsApp using the Book an Appointment button, or call 03334545909 for appointment and clinic information.",
+  },
+  {
+    question: "Where can I consult Dr. Khaqan Adeel in Gujrat?",
+    answer: "Consultations are available at Gujrat Hospital on Bhimber Road and Bukhari Surgical Hospital, opposite Khursheed Gate near Government Zamindar College. Please check the clinic timings on this page before visiting.",
+  },
+  {
+    question: "What are the clinic timings?",
+    answer: "Gujrat Hospital: Monday to Thursday and Saturday, 10:30 AM to 3:00 PM. Bukhari Surgical Hospital: 4:00 PM to 8:00 PM daily except Sunday.",
+  },
+  {
+    question: "Is emergency consultation available?",
+    answer: "Emergency availability is on call 24/7 at Gujrat Hospital. For urgent medical emergencies, seek immediate emergency care and call the appointment number for clinic information.",
+  },
+  {
+    question: "Which orthopaedic conditions can I discuss during a consultation?",
+    answer: "You can discuss fractures and trauma, knee and sports injuries, hip and joint conditions, shoulder and upper-limb concerns, foot and ankle problems, spine and back concerns, and paediatric orthopaedic issues.",
+  },
+];
 
 function HomePage() {
   return (
@@ -26,7 +83,7 @@ function HomePage() {
       <div className="site-topline">
         <div className="site-container site-topline-inner">
           <span>Specialist Orthopaedic Care in Gujrat</span>
-          <a href={PHONE_TEL_URL}>Appointments: 03334545909</a>
+          <a href={PHONE_TEL_URL}>Appointments: {PHONE_DISPLAY}</a>
         </div>
       </div>
 
@@ -35,28 +92,28 @@ function HomePage() {
       <main>
         <section className="site-hero" id="home">
           <div className="site-container site-hero-grid">
-            <div className="site-hero-copy" id="about">
+            <div className="site-hero-copy">
               <span className="site-eyebrow"><span /> PRECISION ORTHOPAEDIC · GUJRAT</span>
-              <p className="site-hero-kicker">Consultant Orthopaedic Surgeon</p>
-              <h1>Move with confidence.<br /><em>Live with less pain.</em></h1>
+              <p className="site-hero-kicker">Dr. Khaqan Adeel · Consultant Orthopaedic Surgeon</p>
+              <h1>Expert orthopaedic care.<br /><em>Move with confidence.</em></h1>
               <p className="site-hero-description">
-                Specialist orthopaedic consultation and surgical care focused on
-                fractures, joint conditions and helping you take informed steps
-                towards better mobility.
+                Orthopaedic consultation and surgical care in Gujrat for fractures,
+                joint conditions, injuries and concerns that affect your movement.
+                Get clear guidance on the next step for your bone and joint health.
               </p>
               <div className="site-hero-credentials">
                 <span><BadgeCheck aria-hidden="true" /> MBBS, MS Orthopedic Surgery</span>
-                <span><CalendarDays aria-hidden="true" /> 14 Years of Experience</span>
+                <span><CalendarCheck aria-hidden="true" /> 14 Years of Experience</span>
               </div>
               <div className="site-hero-actions">
                 <a className="site-button-primary" href={APPOINTMENT_WHATSAPP_URL} target="_blank" rel="noopener noreferrer">
                   <MessageCircle aria-hidden="true" /> Book an Appointment <ArrowUpRight aria-hidden="true" />
                 </a>
-                <a className="site-button-secondary" href="#clinics">
-                  View Clinic Timings <ArrowDown aria-hidden="true" />
+                <a className="site-button-secondary" href={PHONE_TEL_URL}>
+                  <Phone aria-hidden="true" /> Call {PHONE_DISPLAY}
                 </a>
               </div>
-              <p className="site-hero-note">For appointments and clinic information: <a href={PHONE_TEL_URL}>03334545909</a></p>
+              <p className="site-hero-note">Two clinic locations in Gujrat · Emergency on call 24/7 at Gujrat Hospital</p>
             </div>
 
             <div className="site-hero-visual">
@@ -79,19 +136,136 @@ function HomePage() {
           <div className="site-hero-bottom-line" />
         </section>
 
-        <section className="site-intro-strip" id="services" aria-label="Practice overview">
-          <div className="site-container site-intro-grid">
-            <div><span className="site-intro-number">01</span><span><strong>Orthopaedic Consultation</strong><small>Assessment and care planning</small></span></div>
-            <div><span className="site-intro-number">02</span><span><strong>Fracture Surgery</strong><small>Specialist fracture management</small></span></div>
-            <div><span className="site-intro-number">03</span><span><strong>Arthroplasty</strong><small>Joint replacement care</small></span></div>
+        <section className="site-trust-section" aria-label="Qualifications and experience">
+          <div className="site-container site-trust-grid">
+            <div className="site-trust-item"><BadgeCheck aria-hidden="true" /><span><strong>MBBS</strong><small>Medical qualification</small></span></div>
+            <div className="site-trust-item"><ShieldCheck aria-hidden="true" /><span><strong>MS Orthopedic Surgery</strong><small>Postgraduate qualification</small></span></div>
+            <div className="site-trust-item"><Clock3 aria-hidden="true" /><span><strong>14 Years</strong><small>Professional experience</small></span></div>
+            <div className="site-trust-item"><Users aria-hidden="true" /><span><strong>5,000+</strong><small>Patients and procedures</small></span></div>
           </div>
         </section>
 
-        <div className="site-container site-next-phase" id="faqs">
-          <p>Precision Orthopaedic · Gujrat</p>
-          <h2>Explore the practice</h2>
-          <span>Detailed information about the doctor, services, clinics and frequently asked questions will be added in the next homepage build step.</span>
-        </div>
+        <section className="site-section site-about-section" id="about">
+          <div className="site-container site-about-grid">
+            <div className="site-about-mark"><Bone aria-hidden="true" /><span>PRECISION<br />ORTHOPAEDIC</span></div>
+            <div className="site-section-copy">
+              <p className="site-section-eyebrow">ABOUT THE DOCTOR</p>
+              <h2>Meet Dr. Khaqan Adeel</h2>
+              <p className="site-section-lead">Consultant Orthopaedic Surgeon · MBBS, MS Orthopedic Surgery</p>
+              <p>
+                Dr. Khaqan Adeel provides orthopaedic consultation and surgical
+                care in Gujrat. With 14 years of experience and more than 5,000
+                patients and procedures, his practice focuses on the assessment
+                and management of fractures, joint conditions and orthopaedic
+                concerns that affect everyday movement.
+              </p>
+              <p>
+                Patients can consult at two locations in Gujrat for orthopaedic
+                assessment, treatment guidance and care planning.
+              </p>
+              <a className="site-text-link" href={APPOINTMENT_WHATSAPP_URL} target="_blank" rel="noopener noreferrer">
+                Request an appointment <ArrowRight aria-hidden="true" />
+              </a>
+            </div>
+          </div>
+        </section>
+
+        <section className="site-section site-services-section" id="services">
+          <div className="site-container">
+            <div className="site-section-heading">
+              <p className="site-section-eyebrow">ORTHOPAEDIC SERVICES</p>
+              <h2>Care for bones, joints and movement</h2>
+              <p>Explore the orthopaedic concerns you can discuss during a consultation.</p>
+            </div>
+            <div className="site-services-grid">
+              {services.map(({ title, description, icon: Icon }, index) => (
+                <article className="site-service-card" key={title}>
+                  <div className="site-service-icon"><Icon aria-hidden="true" /></div>
+                  <span className="site-service-index">{String(index + 1).padStart(2, "0")}</span>
+                  <h3>{title}</h3>
+                  <p>{description}</p>
+                </article>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        <section className="site-section site-clinic-section" aria-label="Clinic locations and timings">
+          <div className="site-container">
+            <div className="site-section-heading">
+              <p className="site-section-eyebrow">VISIT THE CLINIC</p>
+              <h2>Two clinic locations in Gujrat</h2>
+              <p>Choose the clinic location that suits your visit and confirm details before travelling.</p>
+            </div>
+            <div className="site-clinic-cards">
+              {footerClinics.map((clinic, index) => (
+                <article className="site-clinic-card" key={clinic.name}>
+                  <div className="site-clinic-card-top">
+                    <span className="site-clinic-number">0{index + 1}</span>
+                    <span className="site-clinic-icon"><MapPin aria-hidden="true" /></span>
+                  </div>
+                  <h3>{clinic.name}</h3>
+                  <p className="site-clinic-address">{clinic.address}</p>
+                  <div className="site-clinic-timing">
+                    <Clock3 aria-hidden="true" />
+                    <div><small>Clinic days</small><strong>{clinic.days}</strong></div>
+                  </div>
+                  <div className="site-clinic-hours">{clinic.hours}</div>
+                  <p className="site-clinic-note">{clinic.note}</p>
+                  {index === 0 && <p className="site-clinic-emergency"><CheckCircle2 aria-hidden="true" /> Emergency on call 24/7</p>}
+                  <a className="site-clinic-contact" href={APPOINTMENT_WHATSAPP_URL} target="_blank" rel="noopener noreferrer">
+                    Ask about an appointment <ArrowUpRight aria-hidden="true" />
+                  </a>
+                </article>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        <section className="site-section site-steps-section">
+          <div className="site-container">
+            <div className="site-section-heading">
+              <p className="site-section-eyebrow">YOUR APPOINTMENT</p>
+              <h2>Three simple steps to get started</h2>
+              <p>Contact the clinic before your visit to confirm appointment details.</p>
+            </div>
+            <div className="site-appointment-steps">
+              <article className="site-appointment-step"><span>01</span><MessageCircle aria-hidden="true" /><h3>Send a WhatsApp message</h3><p>Tell us you would like to request an orthopaedic appointment.</p></article>
+              <article className="site-appointment-step"><span>02</span><CalendarCheck aria-hidden="true" /><h3>Confirm your visit</h3><p>Check the clinic location, day and available appointment details.</p></article>
+              <article className="site-appointment-step"><span>03</span><Stethoscope aria-hidden="true" /><h3>Visit the clinic</h3><p>Attend your consultation at the confirmed clinic location.</p></article>
+            </div>
+            <div className="site-steps-action"><a className="site-button-primary" href={APPOINTMENT_WHATSAPP_URL} target="_blank" rel="noopener noreferrer">Start on WhatsApp <ArrowUpRight aria-hidden="true" /></a></div>
+          </div>
+        </section>
+
+        <section className="site-section site-faq-section" id="faqs">
+          <div className="site-container site-faq-container">
+            <div className="site-section-heading">
+              <p className="site-section-eyebrow">FREQUENTLY ASKED QUESTIONS</p>
+              <h2>Helpful information before your visit</h2>
+            </div>
+            <div className="site-faq-list">
+              {faqs.map((faq, index) => (
+                <details className="site-faq-item" key={faq.question} open={index === 0}>
+                  <summary><span>{faq.question}</span><span className="site-faq-toggle"><ArrowDown aria-hidden="true" /></span></summary>
+                  <p>{faq.answer}</p>
+                </details>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        <section className="site-final-cta">
+          <div className="site-container site-final-cta-inner">
+            <p className="site-section-eyebrow">TAKE THE NEXT STEP</p>
+            <h2>Ready to discuss your orthopaedic concern?</h2>
+            <p>Request an appointment with Dr. Khaqan Adeel at one of the Gujrat clinic locations.</p>
+            <div className="site-final-cta-actions">
+              <a className="site-button-light" href={APPOINTMENT_WHATSAPP_URL} target="_blank" rel="noopener noreferrer"><MessageCircle aria-hidden="true" /> Book on WhatsApp <ArrowUpRight aria-hidden="true" /></a>
+              <a className="site-button-outline-light" href={PHONE_TEL_URL}><Phone aria-hidden="true" /> Call {PHONE_DISPLAY}</a>
+            </div>
+          </div>
+        </section>
       </main>
 
       <SiteFooter />

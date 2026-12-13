@@ -30,6 +30,7 @@ function BlogArticlePage() {
     <main><article className="site-blog-article"><div className="site-container">
       <Link to="/blogs" className="site-blog-back"><ArrowLeft aria-hidden="true" /> تمام مضامین</Link>
       <p className="site-section-eyebrow">ORTHOPAEDIC HEALTH GUIDE · GUJRAT</p>
+      <img className="site-blog-feature-image" src={post.image} alt={post.title} width="1200" height="675" fetchPriority="high" />
       <h1>{post.title}</h1>
       <p className="site-blog-article-intro">{post.excerpt}</p>
       <div className="site-blog-article-meta"><Clock3 aria-hidden="true" /> {post.readTime} مطالعہ · ڈاکٹر خاقان عدیل، Consultant Orthopaedic Surgeon</div>

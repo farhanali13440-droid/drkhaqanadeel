@@ -1,5 +1,5 @@
 export type BlogSection = { heading: string; paragraphs?: string[]; bullets?: string[] };
-export type BlogPost = { slug: string; title: string; excerpt: string; keyword: string; readTime: string; sections: BlogSection[] };
+export type BlogPost = { slug: string; image: string; title: string; excerpt: string; keyword: string; readTime: string; sections: BlogSection[] };
 
 export const blogPosts: BlogPost[] = [
 { slug:"ghutnon-ka-dard-wajuhat-ilaj-gujrat", image:"/images/blog/knee-pain.svg", title:"گھٹنوں میں درد کیوں ہوتا ہے؟ وجوہات، احتیاط اور علاج", excerpt:"سیڑھیاں چڑھتے وقت، چلنے یا بیٹھنے سے اٹھتے ہوئے گھٹنے میں درد کی عام وجوہات اور آرتھوپیڈک معائنے کی اہمیت جانیے۔", keyword:"Gujrat mein knee pain ka ilaj", readTime:"5 منٹ", sections:[

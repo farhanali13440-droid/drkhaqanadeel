@@ -7,7 +7,7 @@ import { APPOINTMENT_WHATSAPP_URL, primaryNavigation } from "@/lib/site-links";
 
 export function SiteHeader() {
   const [menuOpen, setMenuOpen] = useState(false);
-  const isHome = useLocation({ select: (state) => state.location.pathname === "/" });
+  const isHome = useLocation({ select: (location) => location.pathname === "/" });
   const homeHref = (href: string) => href.startsWith("#") && !isHome ? `/${href}` : href;
 
   return (

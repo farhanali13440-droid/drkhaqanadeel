@@ -13,6 +13,8 @@ export const Route = createFileRoute("/blogs")({
     { name: "description", content: "گھٹنوں کے درد، فریکچر، کمر درد، جوڑوں کی گھسائی اور کھیلوں کی چوٹوں کے بارے میں آرتھوپیڈک رہنمائی۔ ڈاکٹر خاقان عدیل، گجرات۔" },
     { property: "og:title", content: "Orthopaedic Health Blog | Dr. Khaqan Adeel" },
     { property: "og:description", content: "گھٹنوں کے درد، فریکچر، کمر درد اور کھیلوں کی چوٹوں کے بارے میں مفید طبی رہنمائی۔" },
+    { property: "og:type", content: "website" },
+    { name: "twitter:card", content: "summary" },
   ] }),
 });
 

@@ -15,6 +15,8 @@ export const Route = createFileRoute("/blog/$slug")({
       { name: "description", content: post?.excerpt ?? "Orthopaedic health information from Dr. Khaqan Adeel in Gujrat." },
       { property: "og:title", content: post?.title ?? "Orthopaedic Health Blog | Dr. Khaqan Adeel" },
       { property: "og:description", content: post?.excerpt ?? "Orthopaedic health information from Dr. Khaqan Adeel in Gujrat." },
+      { property: "og:type", content: "article" },
+      { name: "twitter:card", content: "summary" },
     ] };
   },
 });
@@ -33,7 +35,7 @@ function BlogArticlePage() {
       <div className="site-blog-article-meta"><Clock3 aria-hidden="true" /> {post.readTime} مطالعہ · ڈاکٹر خاقان عدیل، Consultant Orthopaedic Surgeon</div>
       {post.sections.map((section) => <section className="site-blog-content-section" key={section.heading}>
         <h2>{section.heading}</h2>
-        {section.paragraphs.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
+        {section.paragraphs?.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
         {section.bullets && <ul>{section.bullets.map((bullet) => <li key={bullet}>{bullet}</li>)}</ul>}
       </section>)}
       <aside className="site-blog-disclaimer">نوٹ: یہ مضمون صرف عمومی آگاہی کے لیے ہے، تشخیص یا ذاتی علاج کا متبادل نہیں۔ شدید چوٹ یا ہنگامی علامات کی صورت میں فوری طبی مدد حاصل کریں۔</aside>

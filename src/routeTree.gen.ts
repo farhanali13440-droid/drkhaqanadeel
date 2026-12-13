@@ -10,8 +10,8 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
-import { Route as WhatsappCommunityRouteImport } from './routes/whatsapp-community'
 import { Route as BlogsRouteImport } from './routes/blogs'
+import { Route as WhatsappCommunityRouteImport } from './routes/whatsapp-community'
 import { Route as BlogSlugRouteImport } from './routes/blog.$slug'
 
 const IndexRoute = IndexRouteImport.update({
@@ -24,48 +24,48 @@ const BlogsRoute = BlogsRouteImport.update({
   path: '/blogs',
   getParentRoute: () => rootRouteImport,
 } as any)
-const BlogSlugRoute = BlogSlugRouteImport.update({
-  id: '/blog/$slug',
-  path: '/blog/$slug',
-  getParentRoute: () => rootRouteImport,
-} as any)
 const WhatsappCommunityRoute = WhatsappCommunityRouteImport.update({
   id: '/whatsapp-community',
   path: '/whatsapp-community',
   getParentRoute: () => rootRouteImport,
 } as any)
+const BlogSlugRoute = BlogSlugRouteImport.update({
+  id: '/blog/$slug',
+  path: '/blog/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
-  '/whatsapp-community': typeof WhatsappCommunityRoute
   '/blogs': typeof BlogsRoute
+  '/whatsapp-community': typeof WhatsappCommunityRoute
   '/blog/$slug': typeof BlogSlugRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
-  '/whatsapp-community': typeof WhatsappCommunityRoute
   '/blogs': typeof BlogsRoute
+  '/whatsapp-community': typeof WhatsappCommunityRoute
   '/blog/$slug': typeof BlogSlugRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
-  '/whatsapp-community': typeof WhatsappCommunityRoute
   '/blogs': typeof BlogsRoute
+  '/whatsapp-community': typeof WhatsappCommunityRoute
   '/blog/$slug': typeof BlogSlugRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/whatsapp-community' | '/blogs' | '/blog/$slug'
+  fullPaths: '/' | '/blogs' | '/whatsapp-community' | '/blog/$slug'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/whatsapp-community' | '/blogs' | '/blog/$slug'
-  id: '__root__' | '/' | '/whatsapp-community' | '/blogs' | '/blog/$slug'
+  to: '/' | '/blogs' | '/whatsapp-community' | '/blog/$slug'
+  id: '__root__' | '/' | '/blogs' | '/whatsapp-community' | '/blog/$slug'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
-  WhatsappCommunityRoute: typeof WhatsappCommunityRoute
   BlogsRoute: typeof BlogsRoute
+  WhatsappCommunityRoute: typeof WhatsappCommunityRoute
   BlogSlugRoute: typeof BlogSlugRoute
 }
 
@@ -85,13 +85,6 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof BlogsRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/blog/$slug': {
-      id: '/blog/$slug'
-      path: '/blog/$slug'
-      fullPath: '/blog/$slug'
-      preLoaderRoute: typeof BlogSlugRouteImport
-      parentRoute: typeof rootRouteImport
-    }
     '/whatsapp-community': {
       id: '/whatsapp-community'
       path: '/whatsapp-community'
@@ -99,13 +92,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof WhatsappCommunityRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/blog/$slug': {
+      id: '/blog/$slug'
+      path: '/blog/$slug'
+      fullPath: '/blog/$slug'
+      preLoaderRoute: typeof BlogSlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
-  WhatsappCommunityRoute: WhatsappCommunityRoute,
   BlogsRoute: BlogsRoute,
+  WhatsappCommunityRoute: WhatsappCommunityRoute,
   BlogSlugRoute: BlogSlugRoute,
 }
 export const routeTree = rootRouteImport

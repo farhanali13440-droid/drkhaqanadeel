@@ -38,3 +38,5 @@ use the editor.
 - Keep the homepage About portrait in its existing visual column using a filename-preserving CDN pointer and natural-height object-contain rendering to prevent cropping at any breakpoint.
 - Count visitor events only through recordEvent (src/lib/tracking.functions.ts) and the record_event database function, which keep one running total per day, event type and UTM triple; count only on the published host (isCountedHost), and never add per-visitor rows, headers, IPs, cookies or third-party trackers, because the owner requires anonymous aggregate counts only.
 - Keep the homepage type scale and spacing in the final "Step 4" block of src/styles.css (body text at least 15px, tap targets at least 44px); earlier .site-* blocks hold structure only, so sizing changes go in that block to avoid conflicting overrides.
+- Read pathname directly from the location supplied to useLocation selectors, not from a nested location field, to prevent shared-header crashes.
+- Blog sections may contain paragraphs, bullets, or both; render optional paragraphs safely so bullet-only sections do not crash articles.

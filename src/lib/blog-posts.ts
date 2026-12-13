@@ -1,4 +1,4 @@
-export type BlogSection = { heading: string; paragraphs: string[]; bullets?: string[] };
+export type BlogSection = { heading: string; paragraphs?: string[]; bullets?: string[] };
 export type BlogPost = { slug: string; title: string; excerpt: string; keyword: string; readTime: string; sections: BlogSection[] };
 
 export const blogPosts: BlogPost[] = [

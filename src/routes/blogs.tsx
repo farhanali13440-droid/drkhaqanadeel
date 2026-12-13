@@ -29,6 +29,7 @@ function BlogsPage() {
       </div></section>
       <section className="site-section"><div className="site-container site-blog-grid">
         {blogPosts.map((post, index) => <article className="site-blog-card" key={post.slug}>
+          <img className="site-blog-thumbnail" src={post.image} alt={post.title} loading="lazy" width="1200" height="675" />
           <div className="site-blog-card-top"><span>0{index + 1}</span><BookOpen aria-hidden="true" /></div>
           <p className="site-blog-keyword">{post.keyword}</p>
           <h2><Link to="/blog/$slug" params={{ slug: post.slug }}>{post.title}</Link></h2>

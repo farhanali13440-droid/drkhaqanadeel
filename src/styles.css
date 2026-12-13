@@ -875,3 +875,6 @@ h2 { font-size: 27px; line-height: 1.3; font-weight: 800; }
 
 .site-blog-hero, .site-blog-card, .site-blog-article { direction: rtl; text-align: right; }
 .site-blog-card-top, .site-blog-meta, .site-blog-article-meta { direction: rtl; }
+
+.site-blog-thumbnail { display:block; width:100%; aspect-ratio:16/9; object-fit:cover; border-radius:7px; background:#eaf4fb; margin-bottom:20px; }
+.site-blog-feature-image { display:block; width:100%; aspect-ratio:16/9; object-fit:cover; border-radius:12px; margin:22px 0 28px; background:#eaf4fb; }

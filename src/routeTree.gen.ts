@@ -44,15 +44,19 @@ export interface FileRoutesByFullPath {
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/whatsapp-community': typeof WhatsappCommunityRoute
+  '/blogs': typeof BlogsRoute
+  '/blog/$slug': typeof BlogSlugRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/whatsapp-community': typeof WhatsappCommunityRoute
+  '/blogs': typeof BlogsRoute
+  '/blog/$slug': typeof BlogSlugRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/whatsapp-community'
+  fullPaths: '/' | '/whatsapp-community' | '/blogs' | '/blog/$slug'
   fileRoutesByTo: FileRoutesByTo
   to: '/' | '/whatsapp-community' | '/blogs' | '/blog/$slug'
   id: '__root__' | '/' | '/whatsapp-community' | '/blogs' | '/blog/$slug'

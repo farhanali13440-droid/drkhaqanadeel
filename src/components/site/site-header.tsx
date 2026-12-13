@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { useLocation } from "@tanstack/react-router";
 import { ArrowUpRight, Menu, MessageCircle, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import symbolAsset from "@/assets/dr-khaqan-symbol-complete.webp.asset.json";
@@ -6,11 +7,13 @@ import { APPOINTMENT_WHATSAPP_URL, primaryNavigation } from "@/lib/site-links";
 
 export function SiteHeader() {
   const [menuOpen, setMenuOpen] = useState(false);
+  const isHome = useLocation({ select: (state) => state.location.pathname === "/" });
+  const homeHref = (href: string) => href.startsWith("#") && !isHome ? `/${href}` : href;
 
   return (
     <header className="site-header">
       <div className="site-header-inner">
-        <a className="site-brand" href="#home" aria-label="Dr. Khaqan Adeel — home" onClick={() => setMenuOpen(false)}>
+        <a className="site-brand" href={homeHref("#home")} aria-label="Dr. Khaqan Adeel — home" onClick={() => setMenuOpen(false)}>
           <img src={symbolAsset.url} alt="" className="site-brand-mark" width="54" height="54" />
           <span className="site-brand-copy">
             <strong>Dr. Khaqan Adeel</strong>
@@ -20,7 +23,7 @@ export function SiteHeader() {
 
         <nav className="site-desktop-nav" aria-label="Main navigation">
           {primaryNavigation.map((item) => (
-            <a href={item.href} key={item.href}>{item.label}</a>
+            <a href={homeHref(item.href)} key={item.href}>{item.label}</a>
           ))}
         </nav>
 
@@ -47,7 +50,7 @@ export function SiteHeader() {
       {menuOpen && (
         <nav id="site-mobile-navigation" className="site-mobile-nav" aria-label="Mobile navigation">
           {primaryNavigation.map((item) => (
-            <a href={item.href} key={item.href} onClick={() => setMenuOpen(false)}>
+            <a href={homeHref(item.href)} key={item.href} onClick={() => setMenuOpen(false)}>
               {item.label}
             </a>
           ))}

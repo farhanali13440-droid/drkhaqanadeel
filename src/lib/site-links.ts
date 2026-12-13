@@ -8,6 +8,7 @@ export const primaryNavigation = [
   { label: "About", href: "#about" },
   { label: "Services", href: "#services" },
   { label: "Clinics and Timings", href: "#clinics" },
+  { label: "Health Blog", href: "/blogs" },
   { label: "FAQs", href: "#faqs" },
   { label: "Contact", href: "#contact" },
 ] as const;
